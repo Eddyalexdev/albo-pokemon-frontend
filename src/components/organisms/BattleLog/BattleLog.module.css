@@ -1,0 +1,32 @@
+.logBox {
+  background: var(--cream);
+  border: 3px solid var(--ink);
+  border-radius: 14px;
+  padding: 0.9rem 1rem;
+  margin-top: 1rem;
+  box-shadow: var(--shadow);
+}
+
+.logBox h3 {
+  font-size: 0.8rem;
+  color: var(--gold-deep);
+  margin-bottom: 0.5rem;
+  font-family: 'Bungee', sans-serif;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.scrollArea {
+  max-height: 160px;
+  overflow-y: auto;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.78rem;
+}
+
+.scrollArea .empty-txt {
+  text-align: center;
+  color: var(--gold-deep);
+  font-style: italic;
+  font-family: 'Fraunces', serif;
+  padding: 1rem 0;
+}

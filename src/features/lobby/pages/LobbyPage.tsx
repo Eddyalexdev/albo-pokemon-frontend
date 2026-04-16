@@ -4,9 +4,9 @@ import { useBattleStore } from '@/features/battle/store';
 import { configStorage } from '@/infrastructure/storage/configStorage';
 import type { Pokemon } from '@/domain/types/types';
 import { TrainerCard } from '@/components/molecules/TrainerCard';
-import { StatusChip } from '@/components/molecules/StatusChip';
 import { PokemonStatsModal } from '@/features/shared/PokemonStatsModal';
 import { useMusic } from '@/features/shared/useMusic';
+import { LobbyHeader } from '@/components/organisms/LobbyHeader';
 
 export function LobbyPage() {
   const navigate = useNavigate();
@@ -51,18 +51,12 @@ export function LobbyPage() {
   return (
     <div className="game-root game-scroll">
       <div className="lobby-wrap">
-        <header className="lobby-header">
-          <div>
-            <h1>Lobby</h1>
-            <p className="sub">Pokémon Stadium Lite</p>
-          </div>
-          <div className="lobby-header-right">
-            {lobby && <StatusChip status={lobby.status} />}
-            <button className="icon-btn" onClick={toggleMusic} title={muted ? 'Activar música' : 'Silenciar'}>
-              {muted ? '🔇' : '🎵'}
-            </button>
-          </div>
-        </header>
+        <LobbyHeader
+          lobbyStatus={lobby?.status}
+          playerNickname={nickname}
+          onMusicToggle={toggleMusic}
+          musicMuted={muted}
+        />
 
         {error && <div className="game-alert">⚠ {error}</div>}
 

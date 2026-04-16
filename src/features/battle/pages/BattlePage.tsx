@@ -1,6 +1,7 @@
 import { useNavigate } from 'react-router-dom';
 import { useBattleStore } from '@/features/battle/store';
 import { BattleField } from '@/components/organisms/BattleField';
+import { BattleLog } from '@/components/organisms/BattleLog';
 import { useBattleLog } from '@/features/battle/hooks/useBattleLog';
 import { useBattleBanner } from '@/features/battle/hooks/useBattleBanner';
 import { useMusic } from '@/features/shared/useMusic';
@@ -74,18 +75,7 @@ export function BattlePage() {
           )}
         </div>
 
-        <section className="battle-log-box">
-          <h3>Registro</h3>
-          <div className="log-scroll-game">
-            {log.length === 0 && <p className="empty-txt">Esperando acción…</p>}
-            {log.map((entry) => (
-              <div key={entry.id} className={`log-line log-line--${entry.kind}`}>
-                {entry.message}
-              </div>
-            ))}
-            <div ref={endRef} />
-          </div>
-        </section>
+        <BattleLog log={log} ref={endRef} />
       </div>
     </div>
   );
