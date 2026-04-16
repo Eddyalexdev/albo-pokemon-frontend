@@ -1,6 +1,7 @@
 import type { Player } from '@/domain/types/types';
 import { memo } from 'react';
 import { ActiveBar } from '@/components/molecules/ActiveBar';
+import { PokeballIndicator } from '@/components/molecules/PokeballIndicator';
 
 interface Props {
   player: Player | undefined;
@@ -21,15 +22,7 @@ function BattleFieldInner({ player, role, active = false }: Props) {
           <span className="alive-count">{alive}/{player.team.length}</span>
         </div>
         {activeMon && <ActiveBar pokemon={activeMon} />}
-        <div className="pokeballs">
-          {player.team.map((p, idx) => (
-            <span
-              key={p.id}
-              className={`ball ${p.defeated ? 'ball--out' : ''} ${idx === player.activeIndex ? 'ball--in' : ''}`}
-              title={`${p.name} · ${p.hp}/${p.maxHp} HP`}
-            />
-          ))}
-        </div>
+        <PokeballIndicator team={player.team} activeIndex={player.activeIndex} />
       </div>
       {activeMon && (
         <div className={`platform platform--${role}`}>
