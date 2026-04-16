@@ -1,0 +1,1 @@
+export { GameErrorBoundary } from './GameErrorBoundary';
