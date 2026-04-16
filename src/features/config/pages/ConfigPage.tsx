@@ -1,25 +1,12 @@
-import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
-import { configStorage } from '@/infrastructure/storage/configStorage';
+import { useEffect } from 'react';
+import { useConfig } from '../hooks/useConfig';
 
 export function ConfigPage() {
-  const navigate = useNavigate();
-  const [url, setUrl] = useState(configStorage.getBaseUrl() ?? '');
-  const [error, setError] = useState('');
+  const { url, error, handleUrlChange, handleSave } = useConfig();
 
-  const handleSave = () => {
-    const trimmed = url.trim();
-    if (!trimmed) {
-      setError('Ingresá una URL válida');
-      return;
-    }
-    if (!trimmed.startsWith('http')) {
-      setError('La URL debe comenzar con http:// o https://');
-      return;
-    }
-    configStorage.setBaseUrl(trimmed);
-    navigate('/');
-  };
+  useEffect(() => {
+    // auto-focus on mount handled by autoFocus attribute
+  }, []);
 
   return (
     <div className="game-root">
@@ -37,7 +24,7 @@ export function ConfigPage() {
               type="text"
               placeholder="http://localhost:8080"
               value={url}
-              onChange={(e) => setUrl(e.target.value)}
+              onChange={(e) => handleUrlChange(e.target.value)}
               onKeyDown={(e) => e.key === 'Enter' && handleSave()}
               autoFocus
             />

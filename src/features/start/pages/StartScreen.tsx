@@ -1,25 +1,8 @@
-import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
-import { configStorage } from '@/infrastructure/storage/configStorage';
+import { useEffect } from 'react';
+import { useStart } from '../hooks/useStart';
 
 export function StartScreen() {
-  const navigate = useNavigate();
-  const [nickname, setNickname] = useState('');
-  const [error, setError] = useState('');
-
-  const handleContinue = () => {
-    const trimmed = nickname.trim();
-    if (!trimmed) {
-      setError('Ingresá tu nickname');
-      return;
-    }
-    if (trimmed.length < 3) {
-      setError('El nickname debe tener al menos 3 caracteres');
-      return;
-    }
-    configStorage.setNickname(trimmed);
-    navigate('/lobby');
-  };
+  const { nickname, error, handleNicknameChange, handleContinue } = useStart();
 
   return (
     <div className="game-root">
@@ -36,7 +19,7 @@ export function StartScreen() {
               type="text"
               placeholder="Tu nickname"
               value={nickname}
-              onChange={(e) => setNickname(e.target.value)}
+              onChange={(e) => handleNicknameChange(e.target.value)}
               onKeyDown={(e) => e.key === 'Enter' && handleContinue()}
               maxLength={20}
               autoFocus
