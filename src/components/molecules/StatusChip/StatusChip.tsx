@@ -1,5 +1,4 @@
 import type { LobbyStatus } from '@/domain/types/types';
-import styles from './StatusChip.module.css';
 
 interface Props {
   status: LobbyStatus;

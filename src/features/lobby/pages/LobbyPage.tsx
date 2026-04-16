@@ -2,6 +2,7 @@ import { useBattleStore } from '@/features/battle/store';
 import { TrainerCard } from '@/components/molecules/TrainerCard';
 import { PokemonStatsModal } from '@/features/shared/PokemonStatsModal';
 import { LobbyHeader } from '@/components/organisms/LobbyHeader';
+import { Button } from '@/components/atoms/Button';
 import { useLobby } from '../hooks/useLobby';
 
 export function LobbyPage() {
@@ -65,20 +66,20 @@ export function LobbyPage() {
             </div>
 
             <div className="lobby-actions">
-              <button
+              <Button
                 disabled={!canAssign}
                 onClick={handleAssign}
-                className="gold"
+                variant="gold"
               >
                 🎲 Asignar equipo al azar
-              </button>
-              <button
+              </Button>
+              <Button
                 disabled={!canReady}
-                className="primary"
                 onClick={handleReady}
+                variant="primary"
               >
                 ✓ Listo para combatir
-              </button>
+              </Button>
             </div>
 
             {me?.team && me.team.length > 0 && !me.ready && (

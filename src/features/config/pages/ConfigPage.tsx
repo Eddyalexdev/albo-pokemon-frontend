@@ -1,12 +1,9 @@
-import { useEffect } from 'react';
 import { useConfig } from '../hooks/useConfig';
+import { Button } from '@/components/atoms/Button';
+import { Input } from '@/components/atoms/Input';
 
 export function ConfigPage() {
   const { url, error, handleUrlChange, handleSave } = useConfig();
-
-  useEffect(() => {
-    // auto-focus on mount handled by autoFocus attribute
-  }, []);
 
   return (
     <div className="game-root">
@@ -20,7 +17,7 @@ export function ConfigPage() {
           </p>
           {error && <div className="field-error">{error}</div>}
           <div className="field">
-            <input
+            <Input
               type="text"
               placeholder="http://localhost:8080"
               value={url}
@@ -29,7 +26,7 @@ export function ConfigPage() {
               autoFocus
             />
           </div>
-          <button onClick={handleSave}>Guardar y continuar</button>
+          <Button onClick={handleSave}>Guardar y continuar</Button>
         </div>
       </div>
     </div>

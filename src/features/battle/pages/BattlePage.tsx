@@ -1,6 +1,7 @@
 import { useBattleStore } from '@/features/battle/store';
 import { BattleField } from '@/components/organisms/BattleField';
 import { BattleLog } from '@/components/organisms/BattleLog';
+import { Button } from '@/components/atoms/Button';
 import { useBattle } from '../hooks/useBattle';
 
 export function BattlePage() {
@@ -39,7 +40,9 @@ export function BattlePage() {
           <div className="turn-badge">
             {isFinished ? 'Batalla finalizada' : myTurn ? '⚔ ¡Tu turno!' : `Turno: ${currentNick}`}
           </div>
-          <button className="icon-btn" onClick={toggleMusic}>{muted ? '🔇' : '🎵'}</button>
+          <Button className="icon-btn" onClick={toggleMusic}>
+            {muted ? '🔇' : '🎵'}
+          </Button>
         </div>
 
         {error && <div className="game-alert battle-alert">⚠ {error}</div>}
@@ -52,20 +55,21 @@ export function BattlePage() {
 
         <div className="battle-dialog">
           {!isFinished && (
-            <button
+            <Button
               className="primary attack-cta"
               disabled={!myTurn}
               onClick={handleAttack}
+              variant="primary"
             >
               {myTurn ? '⚔ ATACAR' : 'Esperando al rival…'}
-            </button>
+            </Button>
           )}
           {isFinished && winner && (
             <div className="victory-box">
               <h2>🏆 ¡{winner.nickname} gana!</h2>
-              <button className="primary" onClick={handlePlayAgain}>
+              <Button className="primary" onClick={handlePlayAgain} variant="primary">
                 Jugar otra vez
-              </button>
+              </Button>
             </div>
           )}
         </div>

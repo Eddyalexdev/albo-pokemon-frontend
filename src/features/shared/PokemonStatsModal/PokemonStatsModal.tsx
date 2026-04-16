@@ -1,4 +1,5 @@
 import type { Pokemon } from '@/domain/types/types';
+import { Button } from '@/components/atoms/Button';
 
 interface Props {
   pokemon: Pokemon;
@@ -6,15 +7,12 @@ interface Props {
 }
 
 export function PokemonStatsModal({ pokemon, onClose }: Props) {
-  const types = pokemon.type.join(' / ');
-  const hpPct = Math.round((pokemon.hp / pokemon.maxHp) * 100);
-
   return (
     <div className="modal-backdrop" onClick={onClose}>
       <div className="modal" onClick={(e) => e.stopPropagation()}>
         <div className="modal-header">
           <h2>{pokemon.name} #{String(pokemon.id).padStart(3, '0')}</h2>
-          <button onClick={onClose}>Cerrar</button>
+          <Button onClick={onClose}>Cerrar</Button>
         </div>
         <div className="modal-body">
           <div className="dex-detail">
@@ -25,7 +23,7 @@ export function PokemonStatsModal({ pokemon, onClose }: Props) {
             />
             <div className="dx-name">{pokemon.name}</div>
             <div className="dx-num">#{String(pokemon.id).padStart(3, '0')}</div>
-            {types && (
+            {pokemon.type.length > 0 && (
               <div className="types">
                 {pokemon.type.map((t) => (
                   <span key={t} className="type-chip">{t}</span>

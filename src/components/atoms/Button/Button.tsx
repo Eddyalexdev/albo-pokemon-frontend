@@ -1,5 +1,5 @@
 import type { ButtonHTMLAttributes, ReactNode } from 'react';
-import { clsx } from 'clsx';
+import clsx from 'clsx';
 import styles from './Button.module.css';
 
 export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
@@ -19,10 +19,10 @@ export function Button({
     <button
       className={clsx(
         styles.btn,
-        styles[variant],
-        styles[size],
         className,
       )}
+      data-variant={variant}
+      data-size={size}
       {...props}
     >
       {children}

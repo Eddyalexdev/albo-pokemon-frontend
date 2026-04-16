@@ -1,5 +1,5 @@
 .input {
-  font-family: 'Fraunces', serif;
+  font-family: var(--font-body, 'Fraunces', serif);
   font-size: 1.1rem;
   padding: 0.8rem 1rem;
   border: 3px solid var(--ink);
@@ -15,6 +15,6 @@
   outline-offset: 2px;
 }
 
-.hasError {
+.input[data-error="true"] {
   border-color: var(--crimson);
 }

@@ -1,5 +1,5 @@
 import type { Player, Pokemon } from '@/domain/types/types';
-import styles from './TrainerCard.module.css';
+import { Button } from '@/components/atoms/Button';
 
 interface Props {
   player: Player | undefined;
@@ -32,7 +32,7 @@ export function TrainerCard({ player, label, accent, onSelect, empty }: Props) {
       ) : (
         <div className="team-row">
           {player.team.map((p) => (
-            <button
+            <Button
               key={p.id}
               className="team-mon"
               onClick={() => onSelect(p)}
@@ -41,7 +41,7 @@ export function TrainerCard({ player, label, accent, onSelect, empty }: Props) {
               <img src={p.sprite} alt={p.name} />
               <span className="mon-name">{p.name}</span>
               <span className="mon-stats">HP {p.maxHp} · ATK {p.attack}</span>
-            </button>
+            </Button>
           ))}
         </div>
       )}

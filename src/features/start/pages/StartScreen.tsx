@@ -1,5 +1,6 @@
-import { useEffect } from 'react';
 import { useStart } from '../hooks/useStart';
+import { Button } from '@/components/atoms/Button';
+import { Input } from '@/components/atoms/Input';
 
 export function StartScreen() {
   const { nickname, error, handleNicknameChange, handleContinue } = useStart();
@@ -15,7 +16,7 @@ export function StartScreen() {
           <h2>¿Quién sos?</h2>
           {error && <div className="field-error">{error}</div>}
           <div className="field">
-            <input
+            <Input
               type="text"
               placeholder="Tu nickname"
               value={nickname}
@@ -25,7 +26,7 @@ export function StartScreen() {
               autoFocus
             />
           </div>
-          <button onClick={handleContinue}>Continuar</button>
+          <Button onClick={handleContinue}>Continuar</Button>
           <p className="hint">Jugá contra otro entrenador en tiempo real</p>
         </div>
       </div>

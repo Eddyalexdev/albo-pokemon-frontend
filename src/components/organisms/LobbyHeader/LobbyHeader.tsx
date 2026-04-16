@@ -1,5 +1,6 @@
 import type { LobbyStatus } from '@/domain/types/types';
 import { StatusChip } from '@/components/molecules/StatusChip';
+import { Button } from '@/components/atoms/Button';
 
 interface Props {
   lobbyStatus?: LobbyStatus | undefined;
@@ -8,7 +9,7 @@ interface Props {
   musicMuted: boolean;
 }
 
-export function LobbyHeader({ lobbyStatus, playerNickname, onMusicToggle, musicMuted }: Props) {
+export function LobbyHeader({ lobbyStatus, onMusicToggle, musicMuted }: Props) {
   return (
     <header className="lobby-header">
       <div>
@@ -17,9 +18,9 @@ export function LobbyHeader({ lobbyStatus, playerNickname, onMusicToggle, musicM
       </div>
       <div className="lobby-header-right">
         {lobbyStatus && <StatusChip status={lobbyStatus} />}
-        <button className="icon-btn" onClick={onMusicToggle} title={musicMuted ? 'Activar música' : 'Silenciar'}>
+        <Button className="icon-btn" onClick={onMusicToggle} title={musicMuted ? 'Activar música' : 'Silenciar'}>
           {musicMuted ? '🔇' : '🎵'}
-        </button>
+        </Button>
       </div>
     </header>
   );

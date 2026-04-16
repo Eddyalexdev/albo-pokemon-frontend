@@ -1,5 +1,5 @@
 .btn {
-  font-family: 'Bungee', system-ui, sans-serif;
+  font-family: var(--font-heading, 'Bungee', system-ui, sans-serif);
   cursor: pointer;
   border: 3px solid var(--ink);
   background: var(--cream);
@@ -32,16 +32,16 @@
   cursor: not-allowed;
 }
 
-.primary {
+.btn[data-variant="primary"] {
   background: var(--crimson);
   color: var(--cream);
 }
 
-.gold {
+.btn[data-variant="gold"] {
   background: var(--gold);
 }
 
-.lg {
+.btn[data-size="lg"] {
   font-size: 1.1rem;
   padding: 1rem 2.5rem;
 }

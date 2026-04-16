@@ -2,6 +2,23 @@
    GAME.CSS — scoped bajo .game-root
    ═══════════════════════════════════════════════════════════ */
 
+:root {
+  --ink: #1a1410;
+  --cream: #fdf8ee;
+  --cream-soft: #f5ecd8;
+  --gold: #d4a84b;
+  --gold-deep: #a87c1e;
+  --crimson: #b23a2a;
+  --crimson-deep: #7a2518;
+  --forest: #2d5a3d;
+  --sky: #6fb3d9;
+  --shadow: 0 10px 30px rgba(26, 20, 16, 0.25);
+  --shadow-lg: 0 24px 60px rgba(26, 20, 16, 0.35);
+  --font-heading: 'Bungee', system-ui, sans-serif;
+  --font-body: 'Fraunces', Georgia, serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+
 .game-root {
   --ink: #1a1410;
   --cream: #fdf8ee;
