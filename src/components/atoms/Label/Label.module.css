@@ -1,0 +1,9 @@
+.label {
+  font-family: 'Bungee', system-ui, sans-serif;
+  font-size: 0.85rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink);
+  display: block;
+  margin-bottom: 0.5rem;
+}
