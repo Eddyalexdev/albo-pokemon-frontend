@@ -1,6 +1,5 @@
 import { useBattleStore } from '@/features/battle/store';
 import { TrainerCard } from '@/components/molecules/TrainerCard';
-import { PokemonStatsModal } from '@/features/shared/PokemonStatsModal';
 import { LobbyHeader } from '@/components/organisms/LobbyHeader';
 import { Button } from '@/components/atoms/Button';
 import { useLobby } from '../hooks/useLobby';
@@ -23,9 +22,7 @@ export function LobbyPage() {
     opponent,
     canAssign,
     canReady,
-    selected,
     muted,
-    setSelected,
     toggleMusic,
     handleAssign,
     handleReady,
@@ -60,14 +57,12 @@ export function LobbyPage() {
                 player={me}
                 label="Tú"
                 accent="me"
-                onSelect={setSelected}
                 empty="Uniéndote al lobby..."
               />
               <TrainerCard
                 player={opponent}
                 label="Rival"
                 accent="opponent"
-                onSelect={setSelected}
                 empty="Esperando un segundo entrenador…"
               />
             </div>
@@ -90,7 +85,7 @@ export function LobbyPage() {
             </div>
 
             {me?.team && me.team.length > 0 && !me.ready && (
-              <p className="hint-line">Tocá un Pokémon para ver sus estadísticas antes de pelear</p>
+              <p className="hint-line">Revisá las stats y los movimientos antes de marcarte listo</p>
             )}
             {me?.ready && !opponent?.ready && (
               <p className="hint-line">Esperando al rival…</p>
@@ -101,8 +96,6 @@ export function LobbyPage() {
           </div>
         )}
       </div>
-
-      {selected && <PokemonStatsModal pokemon={selected} onClose={() => setSelected(null)} />}
     </div>
   );
 }

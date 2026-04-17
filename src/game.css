@@ -38,6 +38,12 @@
   width: 100%;
   position: relative;
 }
+
+body {
+  margin: 0;
+  padding: 0;
+}
+
 .game-root.game-scroll { overflow-y: auto; }
 
 .game-root *,
@@ -281,6 +287,16 @@
   padding: 1.1rem;
   box-shadow: var(--shadow);
   position: relative;
+  min-height: 540px;
+  display: flex;
+  flex-direction: column;
+}
+
+.trainer-card_container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
 }
 .trainer-card--me { border-color: var(--crimson); }
 .trainer-card--opponent { border-color: var(--gold-deep); }
@@ -289,7 +305,6 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 0.85rem;
   gap: 0.5rem;
 }
 .trainer-card h3 {
@@ -349,41 +364,187 @@
 .ready-chip--on { background: var(--forest); color: var(--cream); }
 .ready-chip--off { background: var(--cream-soft); color: var(--ink); }
 
-.team-row {
+/* ── TEAM GRID + POKÉMON TILE ──────────────────────── */
+
+.team-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 0.6rem;
+  gap: 0.85rem;
+  margin-top: 0.75rem;
 }
-.team-mon {
-  display: flex !important;
+@media (max-width: 900px) { .team-grid { grid-template-columns: 1fr; } }
+
+.mon-tile {
+  display: flex;
   flex-direction: column;
-  align-items: center;
-  padding: 0.6rem 0.4rem !important;
-  background: var(--cream-soft) !important;
-  border: 2px solid var(--ink) !important;
-  border-radius: 12px !important;
-  font-size: 0.65rem !important;
-  text-transform: none !important;
-  box-shadow: 0 2px 0 var(--ink) !important;
-  gap: 0.15rem;
+  align-items: stretch;
+  gap: 0.55rem;
+  background: var(--cream-soft);
+  border: 3px solid var(--ink);
+  border-radius: 14px;
+  padding: 0.75rem 0.7rem 0.85rem;
+  box-shadow: 0 3px 0 var(--ink);
+  position: relative;
+  transition: transform 120ms ease;
 }
-.team-mon:hover:not(:disabled) { background: var(--gold) !important; }
-.team-mon img {
-  width: 64px;
-  height: 64px;
-  image-rendering: pixelated;
+.mon-tile:hover { transform: translateY(-2px); }
+.mon-tile.is-defeated { opacity: 0.55; filter: grayscale(0.8); }
+
+.mon-tile_head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.4rem;
 }
-.team-mon .mon-name {
-  font-family: 'Bungee', sans-serif;
-  text-transform: capitalize;
+.mon-tile_head .mon-dex {
+  font-family: 'JetBrains Mono', monospace;
   font-size: 0.7rem;
+  color: var(--gold-deep);
+  letter-spacing: 0.04em;
+}
+.mon-tile_head .mon-name {
+  font-family: 'Bungee', sans-serif;
+  font-size: 0.95rem;
+  text-transform: capitalize;
+  color: var(--ink);
+  line-height: 1;
+  flex: 1;
+  text-align: right;
+}
+
+.mon-tile_sprite {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: radial-gradient(circle at 50% 65%, var(--cream) 0%, transparent 70%);
+  border-radius: 10px;
+  padding: 0.3rem 0;
+}
+.mon-tile_sprite img {
+  width: 96px;
+  height: 96px;
+  image-rendering: pixelated;
+  filter: drop-shadow(0 3px 0 rgba(0, 0, 0, 0.15));
+}
+
+/* Type pills */
+.mon-types {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  justify-content: center;
+}
+.type-pill {
+  font-family: 'Bungee', sans-serif;
+  font-size: 0.6rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  border: 2px solid var(--ink);
+  color: var(--ink);
+  background: var(--cream);
+  box-shadow: 0 1px 0 var(--ink);
+}
+
+/* Type colors — backgrounds for pills and move rows */
+.type-normal,   .type-bg-normal   { background: #c6c6a7; }
+.type-fire,     .type-bg-fire     { background: #f5ac78; }
+.type-water,    .type-bg-water    { background: #9db7f5; }
+.type-electric, .type-bg-electric { background: #fae078; }
+.type-grass,    .type-bg-grass    { background: #a7db8d; }
+.type-ice,      .type-bg-ice      { background: #bce6e6; }
+.type-fighting, .type-bg-fighting { background: #d67873; }
+.type-poison,   .type-bg-poison   { background: #c183c1; }
+.type-ground,   .type-bg-ground   { background: #ebd69d; }
+.type-flying,   .type-bg-flying   { background: #c6b7f5; }
+.type-psychic,  .type-bg-psychic  { background: #fa92b2; }
+.type-bug,      .type-bg-bug      { background: #c6d16e; }
+.type-rock,     .type-bg-rock     { background: #d1c17d; }
+.type-ghost,    .type-bg-ghost    { background: #a292bc; }
+.type-dragon,   .type-bg-dragon   { background: #a27dfa; color: var(--cream); }
+.type-dark,     .type-bg-dark     { background: #a29288; color: var(--cream); }
+.type-steel,    .type-bg-steel    { background: #d1d1e0; }
+.type-fairy,    .type-bg-fairy    { background: #f4bdc9; }
+
+/* Stats */
+.mon-stats-grid {
+  display: grid;
+  gap: 0.32rem;
+}
+.stat-row {
+  display: grid;
+  grid-template-columns: 30px 1fr 36px;
+  align-items: center;
+  gap: 0.4rem;
+}
+.stat-row .stat-name {
+  font-family: 'Bungee', sans-serif;
+  font-size: 0.6rem;
   color: var(--ink);
 }
-.team-mon .mon-stats {
+.stat-row .stat-bar {
+  background: var(--cream);
+  border: 2px solid var(--ink);
+  height: 8px;
+  border-radius: 999px;
+  overflow: hidden;
+}
+.stat-row .stat-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--gold) 0%, var(--crimson) 100%);
+  transition: width 240ms ease;
+}
+.stat-row .stat-val {
   font-family: 'JetBrains Mono', monospace;
-  font-size: 0.6rem;
+  font-size: 0.65rem;
   color: var(--gold-deep);
-  letter-spacing: 0;
+  text-align: right;
+}
+
+/* Moves */
+.mon-moves {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  border-top: 2px dashed var(--gold-deep);
+  padding-top: 0.5rem;
+}
+.mon-moves_title {
+  font-family: 'Bungee', sans-serif;
+  font-size: 0.6rem;
+  letter-spacing: 0.06em;
+  color: var(--gold-deep);
+  text-transform: uppercase;
+}
+.mon-moves ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 0.25rem;
+}
+.move-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.28rem 0.5rem;
+  border: 2px solid var(--ink);
+  border-radius: 8px;
+  box-shadow: 0 2px 0 var(--ink);
+}
+.move-row .move-name {
+  font-family: 'Bungee', sans-serif;
+  font-size: 0.62rem;
+  text-transform: capitalize;
+  color: var(--ink);
+}
+.move-row .move-meta {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.58rem;
+  color: var(--ink);
+  opacity: 0.85;
 }
 
 .lobby-actions {
@@ -392,6 +553,14 @@
   justify-content: center;
   flex-wrap: wrap;
   margin-top: 0.5rem;
+}
+
+.lobby-container {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  min-height: calc(100vh - 180px);
+  gap: 0.75rem;
 }
 
 .hint-line {

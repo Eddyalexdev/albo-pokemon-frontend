@@ -1,8 +1,7 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useBattleStore } from '@/features/battle/store';
 import { configStorage } from '@/infrastructure/storage/configStorage';
-import type { Pokemon } from '@/domain/types/types';
 import { useMusic } from '@/features/shared/useMusic';
 
 export function useLobby() {
@@ -18,7 +17,6 @@ export function useLobby() {
     error,
   } = useBattleStore();
 
-  const [selected, setSelected] = useState<Pokemon | null>(null);
   const { muted, toggle: toggleMusic } = useMusic('/assets/audio/bg-music.mp3', 0.03);
 
   const nickname = configStorage.getNickname() ?? '';
@@ -64,10 +62,8 @@ export function useLobby() {
     opponent,
     canAssign,
     canReady,
-    selected,
     muted,
     // actions
-    setSelected,
     toggleMusic,
     handleAssign,
     handleReady,
