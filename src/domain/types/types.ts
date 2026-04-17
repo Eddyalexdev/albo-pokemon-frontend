@@ -1,12 +1,5 @@
 export type LobbyStatus = 'waiting' | 'ready' | 'battling' | 'finished';
 
-export interface Move {
-  name: string;
-  power: number;
-  accuracy: number;
-  type: string;
-}
-
 export interface Pokemon {
   id: number;
   name: string;
@@ -18,7 +11,6 @@ export interface Pokemon {
   speed: number;
   sprite: string;
   defeated: boolean;
-  moves: Move[];
 }
 
 export interface Player {

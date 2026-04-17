@@ -21,8 +21,6 @@ export function useBattle() {
 
   const me = lobby?.players.find((p) => p.id === playerId);
   const opponent = lobby?.players.find((p) => p.id !== playerId);
-  const activePokemon = me?.team[me?.activeIndex ?? 0];
-  const moves = activePokemon?.moves ?? [];
   const myTurn = lobby?.currentTurnPlayerId === playerId;
   const currentNick =
     lobby?.players.find((p) => p.id === lobby?.currentTurnPlayerId)?.nickname ?? '—';
@@ -31,8 +29,8 @@ export function useBattle() {
     : null;
   const isFinished = lobby?.status === 'finished';
 
-  const handleAttack = useCallback((moveName?: string) => {
-    attack(moveName);
+  const handleAttack = useCallback(() => {
+    attack();
   }, [attack]);
 
   const handlePlayAgain = useCallback(async () => {
@@ -72,7 +70,6 @@ export function useBattle() {
     log,
     banner,
     muted,
-    moves,
     // refs
     endRef,
     // actions

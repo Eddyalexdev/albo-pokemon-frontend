@@ -79,20 +79,6 @@ function PokemonTile({ pokemon }: { pokemon: Pokemon }) {
         <Stat label="DEF" value={pokemon.defense} max={STAT_MAX.defense} />
         <Stat label="SPD" value={pokemon.speed}   max={STAT_MAX.speed} />
       </div>
-
-      {pokemon.moves.length > 0 && (
-        <div className="mon-moves">
-          <div className="mon-moves_title">Movimientos</div>
-          <ul>
-            {pokemon.moves.slice(0, 4).map((m) => (
-              <li key={m.name} className={`move-row type-bg-${m.type.toLowerCase()}`}>
-                <span className="move-name">{m.name}</span>
-                <span className="move-meta">{m.power} pwr · {m.accuracy}%</span>
-              </li>
-            ))}
-          </ul>
-        </div>
-      )}
     </article>
   );
 }
@@ -128,11 +114,6 @@ function PokemonTileSkeleton() {
             <span className="sk-bar sk-bar--xs" />
           </div>
         ))}
-      </div>
-      <div className="mon-moves">
-        <span className="sk-bar sk-bar--sm" />
-        <span className="sk-bar sk-bar--row" />
-        <span className="sk-bar sk-bar--row" />
       </div>
     </article>
   );
