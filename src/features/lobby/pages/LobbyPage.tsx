@@ -7,6 +7,13 @@ import { useLobby } from '../hooks/useLobby';
 
 export function LobbyPage() {
   const error = useBattleStore((s) => s.error);
+  const states: Record<string, string> = {
+    "waiting": "Esperando...",
+    "ready": "Listo",
+    "battling": "En batalla",
+    "finished": "Finalizado",
+    "other": "-",
+  }
 
   const {
     connected,
@@ -41,11 +48,11 @@ export function LobbyPage() {
         )}
 
         {connected && (
-          <>
+          <div className="lobby-container">
             <div className="lobby-stats">
-              <div><span>Estado</span><strong>{lobby?.status ?? '—'}</strong></div>
+              <div><span>Estado</span><strong>{states[lobby?.status ?? "other"]}</strong></div>
               <div><span>Jugadores</span><strong>{lobby?.players.length ?? 0} / 2</strong></div>
-              <div><span>Vos</span><strong>{nickname}</strong></div>
+              <div><span>Tu Nombre: </span><strong>{nickname}</strong></div>
             </div>
 
             <div className="lobby-players">
@@ -71,14 +78,14 @@ export function LobbyPage() {
                 onClick={handleAssign}
                 variant="gold"
               >
-                🎲 Asignar equipo al azar
+                Asignar equipo al azar
               </Button>
               <Button
                 disabled={!canReady}
                 onClick={handleReady}
                 variant="primary"
               >
-                ✓ Listo para combatir
+                Listo para combatir
               </Button>
             </div>
 
@@ -91,7 +98,7 @@ export function LobbyPage() {
             {me?.ready && opponent?.ready && (
               <p className="hint-line">¡Comenzando la batalla!</p>
             )}
-          </>
+          </div>
         )}
       </div>
 

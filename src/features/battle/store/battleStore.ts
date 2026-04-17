@@ -29,7 +29,7 @@ interface BattleState {
   joinLobby(nickname: string, lobbyId?: string): Promise<void>;
   assignPokemon(): Promise<void>;
   ready(): Promise<void>;
-  attack(): Promise<void>;
+  attack(moveName?: string): Promise<void>;
   resetLobby(): Promise<void>;
   dismissBanner(): void;
 }
@@ -153,13 +153,13 @@ export const useBattleStore = create<BattleState>((set, get) => ({
     await gateway.ready();
   },
 
-  async attack() {
+  async attack(moveName?: string) {
     const { lobby, playerId } = get();
     if (lobby?.currentTurnPlayerId !== playerId) {
       set({ error: 'Not your turn' });
       return;
     }
-    await gateway.attack();
+    await gateway.attack(moveName);
   },
 
   async resetLobby() {

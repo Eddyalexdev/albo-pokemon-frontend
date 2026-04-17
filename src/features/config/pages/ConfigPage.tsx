@@ -12,8 +12,7 @@ export function ConfigPage() {
           <h1>Configuración</h1>
           <h2>Pokémon Stadium Lite</h2>
           <p className="config-desc">
-            Ingresá la URL del backend, por ejemplo:<br />
-            <code>http://192.168.X.X:8080</code>
+            Ingresá la URL del backend
           </p>
           {error && <div className="field-error">{error}</div>}
           <div className="field">

@@ -19,7 +19,7 @@ export function useLobby() {
   } = useBattleStore();
 
   const [selected, setSelected] = useState<Pokemon | null>(null);
-  const { muted, toggle: toggleMusic } = useMusic('/assets/audio/lobby.mp3', 0.3);
+  const { muted, toggle: toggleMusic } = useMusic('/assets/audio/bg-music.mp3', 0.03);
 
   const nickname = configStorage.getNickname() ?? '';
 

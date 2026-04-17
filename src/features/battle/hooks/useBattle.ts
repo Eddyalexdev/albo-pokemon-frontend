@@ -17,10 +17,12 @@ export function useBattle() {
 
   const { log, endRef } = useBattleLog();
   const { banner } = useBattleBanner();
-  const { muted, toggle: toggleMusic } = useMusic('/assets/audio/battle.mp3', 0.35);
+  const { muted, toggle: toggleMusic } = useMusic('/assets/audio/battle-music.mp3', 0.01);
 
   const me = lobby?.players.find((p) => p.id === playerId);
   const opponent = lobby?.players.find((p) => p.id !== playerId);
+  const activePokemon = me?.team[me?.activeIndex ?? 0];
+  const moves = activePokemon?.moves ?? [];
   const myTurn = lobby?.currentTurnPlayerId === playerId;
   const currentNick =
     lobby?.players.find((p) => p.id === lobby?.currentTurnPlayerId)?.nickname ?? '—';
@@ -29,8 +31,8 @@ export function useBattle() {
     : null;
   const isFinished = lobby?.status === 'finished';
 
-  const handleAttack = useCallback(() => {
-    attack();
+  const handleAttack = useCallback((moveName?: string) => {
+    attack(moveName);
   }, [attack]);
 
   const handlePlayAgain = useCallback(async () => {
@@ -52,6 +54,7 @@ export function useBattle() {
     log,
     banner,
     muted,
+    moves,
     // refs
     endRef,
     // actions

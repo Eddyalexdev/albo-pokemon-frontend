@@ -2,6 +2,7 @@ import { useBattleStore } from '@/features/battle/store';
 import { BattleField } from '@/components/organisms/BattleField';
 import { BattleLog } from '@/components/organisms/BattleLog';
 import { Button } from '@/components/atoms/Button';
+import { AttackSelector } from '@/components/molecules/AttackSelector';
 import { useBattle } from '../hooks/useBattle';
 
 export function BattlePage() {
@@ -20,6 +21,7 @@ export function BattlePage() {
     toggleMusic,
     handleAttack,
     handlePlayAgain,
+    moves,
   } = useBattle();
 
   if (!lobby) {
@@ -55,14 +57,11 @@ export function BattlePage() {
 
         <div className="battle-dialog">
           {!isFinished && (
-            <Button
-              className="primary attack-cta"
+            <AttackSelector
+              moves={moves}
               disabled={!myTurn}
-              onClick={handleAttack}
-              variant="primary"
-            >
-              {myTurn ? '⚔ ATACAR' : 'Esperando al rival…'}
-            </Button>
+              onSelect={handleAttack}
+            />
           )}
           {isFinished && winner && (
             <div className="victory-box">

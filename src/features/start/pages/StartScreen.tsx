@@ -13,7 +13,8 @@ export function StartScreen() {
           <small>Lite Edition</small>
         </h1>
         <div className="nick-card">
-          <h2>¿Quién sos?</h2>
+          <h2>Agrega tu nickname para comenzar.</h2>
+
           {error && <div className="field-error">{error}</div>}
           <div className="field">
             <Input
@@ -27,7 +28,7 @@ export function StartScreen() {
             />
           </div>
           <Button onClick={handleContinue}>Continuar</Button>
-          <p className="hint">Jugá contra otro entrenador en tiempo real</p>
+          <p className="hint">Juega contra otro entrenador en tiempo real</p>
         </div>
       </div>
     </div>

@@ -28,7 +28,19 @@ export function TrainerCard({ player, label, accent, onSelect, empty }: Props) {
         </span>
       </header>
       {player.team.length === 0 ? (
-        <p className="empty-txt">Sin equipo todavía</p>
+        <>
+          <p className="empty-txt">Sin equipo todavía</p>
+          <div className="skeleton-cards">
+            {
+              [1,2,3].map(s => 
+                <div className="skeleton-card_container">
+                  <div className="skeleton-card_header"></div>
+                  <div className="skeleton-card_name"></div>
+                </div>
+              )
+            }
+          </div>
+        </>
       ) : (
         <div className="team-row">
           {player.team.map((p) => (

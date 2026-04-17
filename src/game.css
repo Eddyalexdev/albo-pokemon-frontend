@@ -44,7 +44,7 @@
 .game-root *::before,
 .game-root *::after { box-sizing: border-box; }
 
-.game-root h1,
+.game-root
 .game-root h2,
 .game-root h3 { margin: 0; font-family: 'Bungee', system-ui, sans-serif; letter-spacing: 0.02em; }
 
@@ -111,9 +111,9 @@
 .start-screen {
   position: fixed;
   inset: 0;
-  background-image: url('/assets/bg/pallet_town.png');
+  background-image: url('/assets/bg/bg-pokemon.jpg');
   background-size: cover;
-  background-position: center;
+  background-position: right;
   image-rendering: pixelated;
   display: flex;
   flex-direction: column;
@@ -125,7 +125,8 @@
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(26,20,16,0.1) 0%, rgba(26,20,16,0.4) 100%);
+  background-color: rgba(0, 0, 0, 0.5);
+  z-index: 10;
   pointer-events: none;
 }
 .start-title {
@@ -133,9 +134,9 @@
   font-size: clamp(2rem, 5.5vw, 4rem);
   color: var(--cream);
   text-shadow: 4px 4px 0 var(--ink), 8px 8px 0 var(--crimson);
-  margin-bottom: 2.5rem;
   text-align: center;
   line-height: 1;
+  z-index: 20;
 }
 .start-title small {
   display: block;
@@ -155,14 +156,24 @@
   padding: 2rem 2.25rem;
   width: min(420px, 100%);
   box-shadow: var(--shadow-lg);
+  z-index: 20;
 }
 .nick-card h2 {
   font-size: 1rem;
   text-align: center;
   margin-bottom: 1.25rem;
 }
-.nick-card .field { display: flex; flex-direction: column; gap: 0.5rem; }
-.nick-card button { width: 100%; margin-top: 1rem; }
+.nick-card .field { 
+  display: flex; 
+  flex-direction: column; 
+
+}
+
+.nick-card button { 
+  width: 100%; 
+  margin-top: 1rem; 
+}
+
 .nick-card .hint {
   font-size: 0.85rem;
   color: var(--gold-deep);
@@ -173,7 +184,6 @@
 }
 
 /* ── LOBBY ────────────────────────────────────────── */
-
 .lobby-wrap {
   position: relative;
   min-height: 100vh;
@@ -294,6 +304,38 @@
   text-align: center;
   padding: 1.5rem 0;
   font-family: 'Fraunces', serif;
+}
+
+.trainer-card .skeleton-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  place-items: center;
+  gap: 20px;
+}
+
+.trainer-card .skeleton-card_container {
+  width: 100%;
+  height: 150px;
+  background: rgba(222, 221, 217, 0.8);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  border-radius: 15px;
+}
+
+.trainer-card .skeleton-card_header {
+  width: 80%;
+  height: 50%;
+  background: rgba(191, 190, 186, 0.8);
+}
+
+.trainer-card .skeleton-card_name {
+  width: 80%;
+  height: 20%;
+  background: rgba(191, 190, 186, 0.8);
 }
 
 .ready-chip {
@@ -437,7 +479,6 @@
   display: flex;
   align-items: flex-end;
   gap: 1rem;
-  min-height: 150px;
   position: relative;
 }
 .field--opponent { flex-direction: row-reverse; justify-content: flex-start; }
@@ -744,7 +785,7 @@
 .config-screen {
   position: fixed;
   inset: 0;
-  background-image: url('/assets/bg/cerulean_city.png');
+  background-image: url('/assets/bg/bg-pokemon.jpg');
   background-size: cover;
   background-position: center;
   image-rendering: pixelated;
@@ -757,7 +798,8 @@
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(26,20,16,0.15) 0%, rgba(26,20,16,0.45) 100%);
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 10;
   pointer-events: none;
 }
 .config-card {
@@ -773,12 +815,14 @@
   display: flex;
   flex-direction: column;
   gap: 0.75rem;
+  z-index: 20;
 }
 .config-card h1 {
   font-size: 1.5rem;
   text-align: center;
   color: var(--crimson);
   text-shadow: 2px 2px 0 var(--gold);
+  margin-bottom: 0px;
 }
 .config-card h2 {
   font-size: 0.9rem;
@@ -786,10 +830,14 @@
   color: var(--ink);
 }
 .config-desc {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
   font-size: 0.9rem;
   color: var(--gold-deep);
   text-align: center;
   margin: 0;
+  margin-bottom: 10px;
 }
 .config-desc code {
   font-family: 'JetBrains Mono', monospace;

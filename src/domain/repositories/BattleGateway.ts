@@ -23,7 +23,7 @@ export interface BattleGateway {
   joinLobby(nickname: string, lobbyId?: string): Promise<{ playerId: string; lobbyId: string }>;
   assignPokemon(): Promise<void>;
   ready(): Promise<void>;
-  attack(): Promise<void>;
+  attack(moveName?: string): Promise<void>;
   resetLobby(lobbyId: string): Promise<void>;
   onLobbyStatus(cb: (lobby: Lobby) => void): () => void;
   onBattleStart(cb: (lobby: Lobby) => void): () => void;

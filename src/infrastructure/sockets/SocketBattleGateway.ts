@@ -40,8 +40,8 @@ export class SocketBattleGateway implements BattleGateway {
     return this.emitWithAck('ready', {});
   }
 
-  attack(): Promise<void> {
-    return this.emitWithAck('attack', {});
+  attack(moveName?: string): Promise<void> {
+    return this.emitWithAck('attack', { moveName });
   }
 
   resetLobby(lobbyId: string): Promise<void> {
