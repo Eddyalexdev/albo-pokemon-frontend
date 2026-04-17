@@ -22,6 +22,7 @@ export function LobbyPage() {
     opponent,
     canAssign,
     canReady,
+    isAssigning,
     muted,
     toggleMusic,
     handleAssign,
@@ -38,7 +39,7 @@ export function LobbyPage() {
           musicMuted={muted}
         />
 
-        {error && <div className="game-alert">⚠ {error}</div>}
+        {error && <div className="game-alert">{error}</div>}
 
         {!connected && (
           <div className="game-info">Conectando al servidor…</div>
@@ -58,6 +59,7 @@ export function LobbyPage() {
                 label="Tú"
                 accent="me"
                 empty="Uniéndote al lobby..."
+                loading={isAssigning}
               />
               <TrainerCard
                 player={opponent}

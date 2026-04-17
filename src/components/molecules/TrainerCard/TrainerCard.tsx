@@ -5,11 +5,12 @@ interface Props {
   label: string;
   accent: 'me' | 'opponent';
   empty: string;
+  loading?: boolean;
 }
 
 const STAT_MAX = { hp: 200, attack: 180, defense: 180, speed: 180 } as const;
 
-export function TrainerCard({ player, label, accent, empty }: Props) {
+export function TrainerCard({ player, label, accent, empty, loading = false }: Props) {
   if (!player) {
     return (
       <div className={`trainer-card trainer-card--${accent} is-empty`}>
@@ -21,16 +22,22 @@ export function TrainerCard({ player, label, accent, empty }: Props) {
     );
   }
 
+  const showSkeletons = loading && player.team.length === 0;
+
   return (
     <div className={`trainer-card trainer-card--${accent}`}>
       <header>
         <h3>{label}: <span className="nick">{player.nickname}</span></h3>
         <span className={`ready-chip ready-chip--${player.ready ? 'on' : 'off'}`}>
-          {player.ready ? '✓ Listo' : '… Eligiendo'}
+          {player.ready ? 'Listo' : 'Eligiendo'}
         </span>
       </header>
 
-      {player.team.length === 0 ? (
+      {showSkeletons ? (
+        <div className="team-grid">
+          {[0, 1, 2].map((i) => <PokemonTileSkeleton key={i} />)}
+        </div>
+      ) : player.team.length === 0 ? (
         <div className="trainer-card_container">
           <p className="empty-txt">Sin equipo todavía</p>
         </div>
@@ -98,5 +105,35 @@ function Stat({ label, value, max }: { label: string; value: number; max: number
       <div className="stat-bar"><div className="stat-fill" style={{ width: `${pct}%` }} /></div>
       <span className="stat-val">{value}</span>
     </div>
+  );
+}
+
+function PokemonTileSkeleton() {
+  return (
+    <article className="mon-tile mon-tile--skeleton" aria-busy="true">
+      <div className="mon-tile_head">
+        <span className="sk-bar sk-bar--xs" />
+        <span className="sk-bar sk-bar--sm" />
+      </div>
+      <div className="mon-tile_sprite"><span className="sk-circle" /></div>
+      <div className="mon-types">
+        <span className="sk-pill" />
+        <span className="sk-pill" />
+      </div>
+      <div className="mon-stats-grid">
+        {[0, 1, 2, 3].map((i) => (
+          <div key={i} className="stat-row">
+            <span className="sk-bar sk-bar--xxs" />
+            <span className="sk-bar sk-bar--bar" />
+            <span className="sk-bar sk-bar--xs" />
+          </div>
+        ))}
+      </div>
+      <div className="mon-moves">
+        <span className="sk-bar sk-bar--sm" />
+        <span className="sk-bar sk-bar--row" />
+        <span className="sk-bar sk-bar--row" />
+      </div>
+    </article>
   );
 }

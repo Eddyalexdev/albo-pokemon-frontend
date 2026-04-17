@@ -40,14 +40,14 @@ export function BattlePage() {
       <div className="battle-scene">
         <div className="battle-hud">
           <div className="turn-badge">
-            {isFinished ? 'Batalla finalizada' : myTurn ? '⚔ ¡Tu turno!' : `Turno: ${currentNick}`}
+            {isFinished ? 'Batalla finalizada' : myTurn ? '¡Tu turno!' : `Turno: ${currentNick}`}
           </div>
           <Button className="icon-btn" onClick={toggleMusic}>
-            {muted ? '🔇' : '🎵'}
+            {muted ? 'Música off' : 'Música on'}
           </Button>
         </div>
 
-        {error && <div className="game-alert battle-alert">⚠ {error}</div>}
+        {error && <div className="game-alert battle-alert">{error}</div>}
         {banner && <div className={`battle-banner battle-banner--${banner.kind}`}>{banner.message}</div>}
 
         <div className="arena-stage">
@@ -65,7 +65,7 @@ export function BattlePage() {
           )}
           {isFinished && winner && (
             <div className="victory-box">
-              <h2>🏆 ¡{winner.nickname} gana!</h2>
+              <h2>¡{winner.nickname} gana!</h2>
               <Button className="primary" onClick={handlePlayAgain} variant="primary">
                 Jugar otra vez
               </Button>

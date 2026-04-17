@@ -1,4 +1,4 @@
-import { useCallback, useEffect } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useBattleStore } from '@/features/battle/store';
 import { configStorage } from '@/infrastructure/storage/configStorage';
@@ -20,6 +20,7 @@ export function useLobby() {
   const { muted, toggle: toggleMusic } = useMusic('/assets/audio/bg-music.mp3', 0.03);
 
   const nickname = configStorage.getNickname() ?? '';
+  const [isAssigning, setIsAssigning] = useState(false);
 
   useEffect(() => {
     const baseUrl = configStorage.getBaseUrl();
@@ -40,11 +41,20 @@ export function useLobby() {
 
   const me = lobby?.players.find((p) => p.id === playerId);
   const opponent = lobby?.players.find((p) => p.id !== playerId);
-  const canAssign = !!me && me.team.length === 0;
+  const canAssign = !!me && me.team.length === 0 && !isAssigning;
   const canReady = !!me && me.team.length === 3 && !me.ready;
 
-  const handleAssign = useCallback(() => {
-    assignPokemon();
+  useEffect(() => {
+    if ((me?.team.length ?? 0) > 0) setIsAssigning(false);
+  }, [me?.team.length]);
+
+  const handleAssign = useCallback(async () => {
+    setIsAssigning(true);
+    try {
+      await assignPokemon();
+    } catch {
+      setIsAssigning(false);
+    }
   }, [assignPokemon]);
 
   const handleReady = useCallback(() => {
@@ -62,6 +72,7 @@ export function useLobby() {
     opponent,
     canAssign,
     canReady,
+    isAssigning,
     muted,
     // actions
     toggleMusic,

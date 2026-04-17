@@ -1,4 +1,4 @@
-import { useCallback } from 'react';
+import { useCallback, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useBattleStore } from '@/features/battle/store';
 import { useBattleLog } from './useBattleLog';
@@ -39,6 +39,24 @@ export function useBattle() {
     await resetLobby();
     navigate('/');
   }, [resetLobby, navigate]);
+
+  // If the lobby got reset by the OTHER player, my playerId is no longer in
+  // the lobby's players list — redirect to start and clean up local state.
+  useEffect(() => {
+    if (!lobby || !playerId) return;
+    const stillInLobby = lobby.players.some((p) => p.id === playerId);
+    if (!stillInLobby) {
+      useBattleStore.setState({
+        playerId: null,
+        lobbyId: null,
+        lobby: null,
+        log: [],
+        banner: null,
+        error: null,
+      });
+      navigate('/');
+    }
+  }, [lobby, playerId, navigate]);
 
   return {
     // state

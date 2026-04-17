@@ -19,7 +19,7 @@ export function LobbyHeader({ lobbyStatus, onMusicToggle, musicMuted }: Props) {
       <div className="lobby-header-right">
         {lobbyStatus && <StatusChip status={lobbyStatus} />}
         <Button className="icon-btn" onClick={onMusicToggle} title={musicMuted ? 'Activar música' : 'Silenciar'}>
-          {musicMuted ? '🔇' : '🎵'}
+          {musicMuted ? 'Música off' : 'Música on'}
         </Button>
       </div>
     </header>
