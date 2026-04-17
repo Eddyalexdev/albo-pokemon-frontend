@@ -13,7 +13,7 @@ export class SocketBattleGateway implements BattleGateway {
   connect(baseUrl: string): Promise<void> {
     if (this.socket?.connected) return Promise.resolve();
     this.socket = io(baseUrl, {
-      transports: ['websocket'],
+      transports: ['polling', 'websocket'],
       reconnection: true,
       autoConnect: true,
     });
