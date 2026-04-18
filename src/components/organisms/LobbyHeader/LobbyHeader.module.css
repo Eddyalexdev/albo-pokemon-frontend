@@ -1,0 +1,28 @@
+.lobbyHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 1.5rem;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+.lobbyHeader h1 {
+  font-size: clamp(1.5rem, 3vw, 2.2rem);
+  color: var(--ink);
+  text-shadow: 3px 3px 0 var(--gold);
+}
+
+.sub {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.75rem;
+  color: var(--gold-deep);
+  margin: 0.25rem 0 0;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.lobbyHeaderRight {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
