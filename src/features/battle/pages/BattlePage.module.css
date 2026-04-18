@@ -1,0 +1,116 @@
+.battleScene {
+  position: relative;
+  min-height: 100vh;
+  padding: 1rem clamp(0.75rem, 3vw, 1.5rem) 2rem;
+  background: linear-gradient(180deg, #87ceeb 0%, #b5d9a4 55%, #8fb87a 100%);
+  overflow: hidden;
+}
+.battleScene::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url('/assets/bg/route_01.png');
+  background-size: cover;
+  background-position: center;
+  image-rendering: pixelated;
+  opacity: 0.55;
+  pointer-events: none;
+}
+.battleScene > * {
+  position: relative;
+}
+
+.battleHud {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 0.75rem;
+}
+
+.turnBadge {
+  background: var(--cream);
+  border: 3px solid var(--ink);
+  border-radius: 12px;
+  padding: 0.6rem 1.1rem;
+  font-family: 'Bungee', sans-serif;
+  font-size: 0.85rem;
+  box-shadow: 0 3px 0 var(--ink);
+}
+
+.battleAlert {
+  margin-bottom: 0.5rem;
+}
+
+.battleBanner {
+  background: var(--cream);
+  border: 3px solid var(--ink);
+  border-radius: 12px;
+  padding: 0.75rem 1rem;
+  font-family: 'Bungee', sans-serif;
+  font-size: 0.85rem;
+  text-align: center;
+  margin-bottom: 0.75rem;
+  animation: bannerDrop 0.3s ease;
+  box-shadow: var(--shadow);
+}
+@keyframes bannerDrop {
+  from {
+    opacity: 0;
+    transform: translateY(-12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.banner_battle_start {
+  background: var(--gold);
+}
+.banner_defeated {
+  background: var(--crimson);
+  color: var(--cream);
+}
+.banner_entered {
+  background: var(--forest);
+  color: var(--cream);
+}
+.banner_battle_end {
+  background: var(--gold-deep);
+  color: var(--cream);
+  font-size: 1rem;
+}
+
+.arenaStage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  min-height: 360px;
+  padding: 1rem 0;
+}
+
+.battleDialog {
+  background: var(--cream);
+  border: 4px solid var(--ink);
+  border-radius: 16px;
+  padding: 1.1rem;
+  margin-top: 1rem;
+  box-shadow: 0 5px 0 var(--ink), var(--shadow);
+  display: flex;
+  justify-content: center;
+}
+
+.attackCta {
+  font-size: 1.1rem !important;
+  padding: 1rem 2.5rem !important;
+}
+
+.victoryBox {
+  text-align: center;
+}
+.victoryBox h2 {
+  color: var(--crimson);
+  font-size: 1.3rem;
+  margin-bottom: 1rem;
+}

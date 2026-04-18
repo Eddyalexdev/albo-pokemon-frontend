@@ -1,8 +1,17 @@
+import clsx from 'clsx';
 import { useBattleStore } from '@/features/battle/store';
 import { BattleField } from '@/components/organisms/BattleField';
 import { BattleLog } from '@/components/organisms/BattleLog';
 import { Button } from '@/components/atoms/Button';
 import { useBattle } from '../hooks/useBattle';
+import styles from './BattlePage.module.css';
+
+const bannerVariantStyles: Record<string, string | undefined> = {
+  battle_start: styles.banner_battle_start,
+  defeated: styles.banner_defeated,
+  entered: styles.banner_entered,
+  battle_end: styles.banner_battle_end,
+};
 
 export function BattlePage() {
   const error = useBattleStore((s) => s.error);
@@ -35,9 +44,9 @@ export function BattlePage() {
 
   return (
     <div className="game-root">
-      <div className="battle-scene">
-        <div className="battle-hud">
-          <div className="turn-badge">
+      <div className={styles.battleScene}>
+        <div className={styles.battleHud}>
+          <div className={styles.turnBadge}>
             {isFinished ? 'Batalla finalizada' : myTurn ? '¡Tu turno!' : `Turno: ${currentNick}`}
           </div>
           <Button className="icon-btn" onClick={toggleMusic}>
@@ -45,18 +54,22 @@ export function BattlePage() {
           </Button>
         </div>
 
-        {error && <div className="game-alert battle-alert">{error}</div>}
-        {banner && <div className={`battle-banner battle-banner--${banner.kind}`}>{banner.message}</div>}
+        {error && <div className={clsx('game-alert', styles.battleAlert)}>{error}</div>}
+        {banner && (
+          <div className={clsx(styles.battleBanner, bannerVariantStyles[banner.kind])}>
+            {banner.message}
+          </div>
+        )}
 
-        <div className="arena-stage">
+        <div className={styles.arenaStage}>
           <BattleField player={opponent} role="opponent" />
           <BattleField player={me} role="self" active={myTurn} />
         </div>
 
-        <div className="battle-dialog">
+        <div className={styles.battleDialog}>
           {!isFinished && (
             <Button
-              className="attack-cta"
+              className={styles.attackCta}
               variant="primary"
               disabled={!myTurn}
               onClick={handleAttack}
@@ -65,7 +78,7 @@ export function BattlePage() {
             </Button>
           )}
           {isFinished && winner && (
-            <div className="victory-box">
+            <div className={styles.victoryBox}>
               <h2>¡{winner.nickname} gana!</h2>
               <Button className="primary" onClick={handlePlayAgain} variant="primary">
                 Jugar otra vez
