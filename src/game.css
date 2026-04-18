@@ -114,20 +114,6 @@ body {
 
 /* ── LOBBY ────────────────────────────────────────── */
 
-.status-chip {
-  font-family: 'Bungee', sans-serif;
-  font-size: 0.75rem;
-  padding: 0.5rem 1rem;
-  border: 3px solid var(--ink);
-  border-radius: 999px;
-  text-transform: uppercase;
-  background: var(--cream);
-}
-.status-chip--waiting { background: var(--cream); }
-.status-chip--ready { background: var(--gold); }
-.status-chip--battling { background: var(--crimson); color: var(--cream); }
-.status-chip--finished { background: var(--forest); color: var(--cream); }
-
 .trainer-card {
   background: var(--cream);
   border: 4px solid var(--ink);

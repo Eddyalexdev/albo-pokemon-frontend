@@ -1,1 +1,24 @@
-/* Uses global .status-chip classes from game.css */
+.statusChip {
+  font-family: 'Bungee', sans-serif;
+  font-size: 0.75rem;
+  padding: 0.5rem 1rem;
+  border: 3px solid var(--ink);
+  border-radius: 999px;
+  text-transform: uppercase;
+  background: var(--cream);
+}
+
+.waiting {
+  background: var(--cream);
+}
+.ready {
+  background: var(--gold);
+}
+.battling {
+  background: var(--crimson);
+  color: var(--cream);
+}
+.finished {
+  background: var(--forest);
+  color: var(--cream);
+}
