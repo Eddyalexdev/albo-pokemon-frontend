@@ -23,10 +23,42 @@
   font-size: 0.78rem;
 }
 
-.scrollArea .empty-txt {
+.emptyText {
   text-align: center;
   color: var(--gold-deep);
   font-style: italic;
   font-family: 'Fraunces', serif;
   padding: 1rem 0;
+}
+
+.logLine {
+  padding: 0.35rem 0.5rem;
+  border-radius: 6px;
+  margin-bottom: 0.25rem;
+  border-left: 3px solid transparent;
+}
+.logLineTurn {
+  border-left-color: var(--gold-deep);
+}
+.logLineDefeated {
+  color: var(--crimson);
+  background: #fbe6e2;
+  border-left-color: var(--crimson);
+}
+.logLineEntered {
+  color: var(--forest);
+  background: #e4f0de;
+  border-left-color: var(--forest);
+}
+.logLineBattleStart {
+  color: var(--ink);
+  background: var(--cream-soft);
+  font-weight: 700;
+  border-left-color: var(--ink);
+}
+.logLineBattleEnd {
+  color: var(--crimson);
+  background: #fbe6e2;
+  font-weight: 700;
+  border-left-color: var(--crimson);
 }

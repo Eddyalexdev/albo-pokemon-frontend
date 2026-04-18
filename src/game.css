@@ -405,44 +405,6 @@ body {
 
 /* ── BATTLE SCENE ─────────────────────────────────── */
 
-.battle-log-box {
-  background: var(--cream);
-  border: 3px solid var(--ink);
-  border-radius: 14px;
-  padding: 0.9rem 1rem;
-  margin-top: 1rem;
-  box-shadow: var(--shadow);
-}
-.battle-log-box h3 {
-  font-size: 0.8rem;
-  color: var(--gold-deep);
-  margin-bottom: 0.5rem;
-}
-.log-scroll-game {
-  max-height: 160px;
-  overflow-y: auto;
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 0.78rem;
-}
-.log-scroll-game .empty-txt {
-  text-align: center;
-  color: var(--gold-deep);
-  font-style: italic;
-  font-family: 'Fraunces', serif;
-  padding: 1rem 0;
-}
-.log-line {
-  padding: 0.35rem 0.5rem;
-  border-radius: 6px;
-  margin-bottom: 0.25rem;
-  border-left: 3px solid transparent;
-}
-.log-line--turn { border-left-color: var(--gold-deep); }
-.log-line--defeated { color: var(--crimson); background: #fbe6e2; border-left-color: var(--crimson); }
-.log-line--entered { color: var(--forest); background: #e4f0de; border-left-color: var(--forest); }
-.log-line--battle_start { color: var(--ink); background: var(--cream-soft); font-weight: 700; border-left-color: var(--ink); }
-.log-line--battle_end { color: var(--crimson); background: #fbe6e2; font-weight: 700; border-left-color: var(--crimson); }
-
 /* ── MODALS ───────────────────────────────────────── */
 
 .modal-backdrop {
