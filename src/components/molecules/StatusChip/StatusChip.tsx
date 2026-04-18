@@ -14,10 +14,10 @@ const LABELS: Record<LobbyStatus, string> = {
 };
 
 const VARIANTS: Record<LobbyStatus, string> = {
-  waiting: styles.waiting,
-  ready: styles.ready,
-  battling: styles.battling,
-  finished: styles.finished,
+  waiting: styles.waiting!,
+  ready: styles.ready!,
+  battling: styles.battling!,
+  finished: styles.finished!,
 };
 
 export function StatusChip({ status }: Props) {

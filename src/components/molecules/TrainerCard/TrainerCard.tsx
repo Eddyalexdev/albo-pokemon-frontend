@@ -13,8 +13,8 @@ interface Props {
 const STAT_MAX = { hp: 200, attack: 180, defense: 180, speed: 180 } as const;
 
 const ACCENT_CLASSES: Record<Props['accent'], string> = {
-  me: styles.trainerCardMe,
-  opponent: styles.trainerCardOpponent,
+  me: styles.trainerCardMe!,
+  opponent: styles.trainerCardOpponent!,
 };
 
 const TYPE_CLASSES: Record<string, string | undefined> = {

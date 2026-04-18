@@ -1,6 +1,6 @@
 import { create } from 'zustand';
 import type { BattleGateway } from '@/domain/repositories/BattleGateway';
-import type { Lobby, Player, TurnRecord } from '@/domain/types/types';
+import type { Lobby } from '@/domain/types/types';
 import { SocketBattleGateway } from '@/infrastructure/sockets/SocketBattleGateway';
 
 export interface LogEntry {
@@ -50,7 +50,7 @@ function playerNick(lobby: Lobby, playerId: string): string {
   return lobby.players.find((p) => p.id === playerId)?.nickname ?? 'Unknown';
 }
 
-function bindListeners(set: (partial: BattleState | Partial<BattleState> | ((state: BattleState) => BattleState | Partial<BattleState>)) => void, get: () => BattleState) {
+function bindListeners(set: (partial: BattleState | Partial<BattleState> | ((state: BattleState) => BattleState | Partial<BattleState>)) => void, _get: () => BattleState) {
   gateway.onLobbyStatus((lobby) => set({ lobby }));
 
   gateway.onBattleStart((lobby) => {
