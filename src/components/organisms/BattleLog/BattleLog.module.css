@@ -37,26 +37,26 @@
   margin-bottom: 0.25rem;
   border-left: 3px solid transparent;
 }
-.logLineTurn {
+.logLine--turn {
   border-left-color: var(--gold-deep);
 }
-.logLineDefeated {
+.logLine--defeated {
   color: var(--crimson);
   background: #fbe6e2;
   border-left-color: var(--crimson);
 }
-.logLineEntered {
+.logLine--entered {
   color: var(--forest);
   background: #e4f0de;
   border-left-color: var(--forest);
 }
-.logLineBattleStart {
+.logLine--battle-start {
   color: var(--ink);
   background: var(--cream-soft);
   font-weight: 700;
   border-left-color: var(--ink);
 }
-.logLineBattleEnd {
+.logLine--battle-end {
   color: var(--crimson);
   background: #fbe6e2;
   font-weight: 700;

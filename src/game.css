@@ -8,15 +8,43 @@
   --cream-soft: #f5ecd8;
   --gold: #d4a84b;
   --gold-deep: #a87c1e;
-  --crimson: #b23a2a;
-  --crimson-deep: #7a2518;
   --forest: #2d5a3d;
-  --sky: #6fb3d9;
   --shadow: 0 10px 30px rgba(26, 20, 16, 0.25);
   --shadow-lg: 0 24px 60px rgba(26, 20, 16, 0.35);
   --font-heading: 'Bungee', system-ui, sans-serif;
   --font-body: 'Fraunces', Georgia, serif;
   --font-mono: 'JetBrains Mono', monospace;
+
+  /* ── Pokemon Type Colors ─────────────────────────── */
+  --type-normal: #c6c6a7;
+  --type-fire: #f5ac78;
+  --type-water: #9db7f5;
+  --type-electric: #fae078;
+  --type-grass: #a7db8d;
+  --type-ice: #bce6e6;
+  --type-fighting: #d67873;
+  --type-poison: #c183c1;
+  --type-ground: #ebd69d;
+  --type-flying: #c6b7f5;
+  --type-psychic: #fa92b2;
+  --type-bug: #c6d16e;
+  --type-rock: #d1c17d;
+  --type-ghost: #a292bc;
+  --type-dragon: #a27dfa;
+  --type-dark: #a29288;
+  --type-steel: #d1d1e0;
+  --type-fairy: #f4bdc9;
+
+  /* ── Spacing Tokens ───────────────────────────────── */
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 0.75rem;
+  --space-lg: 1rem;
+  --space-xl: 1.5rem;
+  --space-2xl: 2rem;
+
+  /* ── Sprite Shadow ────────────────────────────────── */
+  --sprite-shadow: 3px 4px 0 rgba(0, 0, 0, 0.35);
 }
 
 .game-root {
@@ -25,10 +53,7 @@
   --cream-soft: #f5ecd8;
   --gold: #d4a84b;
   --gold-deep: #a87c1e;
-  --crimson: #b23a2a;
-  --crimson-deep: #7a2518;
   --forest: #2d5a3d;
-  --sky: #6fb3d9;
   --shadow: 0 10px 30px rgba(26, 20, 16, 0.25);
   --shadow-lg: 0 24px 60px rgba(26, 20, 16, 0.35);
 
@@ -110,6 +135,21 @@ body {
   padding: 2rem;
   font-family: 'Bungee', sans-serif;
   color: var(--gold-deep);
+}
+
+/* ── GLASS CARD UTILITY ────────────────────────────── */
+
+.glassCard {
+  background: rgba(253, 248, 238, 0.92);
+  backdrop-filter: blur(12px) saturate(1.2);
+  -webkit-backdrop-filter: blur(12px) saturate(1.2);
+  border: 4px solid var(--ink);
+  border-radius: 20px;
+  box-shadow: var(--shadow-lg);
+}
+
+.game-root .glassCard {
+  display: block;
 }
 
 /* ── LOBBY ────────────────────────────────────────── */

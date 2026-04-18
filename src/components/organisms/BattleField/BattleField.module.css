@@ -58,7 +58,7 @@
   height: 120px;
   image-rendering: pixelated;
   z-index: 2;
-  filter: drop-shadow(3px 4px 0 rgba(0, 0, 0, 0.35));
+  filter: drop-shadow(var(--sprite-shadow));
   animation: bounce 2.4s ease-in-out infinite;
 }
 .monSpriteOpponent {

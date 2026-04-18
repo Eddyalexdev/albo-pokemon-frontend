@@ -7,10 +7,10 @@ import { useBattle } from '../hooks/useBattle';
 import styles from './BattlePage.module.css';
 
 const bannerVariantStyles: Record<string, string | undefined> = {
-  battle_start: styles.banner_battle_start,
-  defeated: styles.banner_defeated,
-  entered: styles.banner_entered,
-  battle_end: styles.banner_battle_end,
+  battle_start: styles['banner--battle-start'],
+  defeated: styles['banner--defeated'],
+  entered: styles['banner--entered'],
+  battle_end: styles['banner--battle-end'],
 };
 
 export function BattlePage() {

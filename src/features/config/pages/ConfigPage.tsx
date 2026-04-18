@@ -1,6 +1,7 @@
 import { useConfig } from '../hooks/useConfig';
 import { Button } from '@/components/atoms/Button';
 import { Input } from '@/components/atoms/Input';
+import clsx from 'clsx';
 import styles from './ConfigPage.module.css';
 
 export function ConfigPage() {
@@ -9,7 +10,7 @@ export function ConfigPage() {
   return (
     <div className="game-root">
       <div className={styles.configScreen}>
-        <div className={styles.configCard}>
+        <div className={clsx(styles.configCard, 'glassCard')}>
           <h1>Configuración</h1>
           <h2>Pokémon Stadium Lite</h2>
           <p className={styles.configDesc}>

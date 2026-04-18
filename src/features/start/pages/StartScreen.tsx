@@ -1,6 +1,7 @@
 import { useStart } from '../hooks/useStart';
 import { Button } from '@/components/atoms/Button';
 import { Input } from '@/components/atoms/Input';
+import clsx from 'clsx';
 import styles from './StartScreen.module.css';
 
 export function StartScreen() {
@@ -13,7 +14,7 @@ export function StartScreen() {
           Pokémon Stadium
           <small>Lite Edition</small>
         </h1>
-        <div className={styles.nickCard}>
+        <div className={clsx(styles.nickCard, 'glassCard')}>
           <h2>Agrega tu nickname para comenzar.</h2>
 
           {error && <div className="field-error">{error}</div>}

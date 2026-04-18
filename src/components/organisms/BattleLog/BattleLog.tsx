@@ -4,11 +4,11 @@ import type { LogEntry } from '@/features/battle/store';
 import styles from './BattleLog.module.css';
 
 const logLineVariants: Record<LogEntry['kind'], string | undefined> = {
-  turn: styles.logLineTurn,
-  defeated: styles.logLineDefeated,
-  entered: styles.logLineEntered,
-  battle_start: styles.logLineBattleStart,
-  battle_end: styles.logLineBattleEnd,
+  turn: styles['logLine--turn'],
+  defeated: styles['logLine--defeated'],
+  entered: styles['logLine--entered'],
+  battle_start: styles['logLine--battle-start'],
+  battle_end: styles['logLine--battle-end'],
   info: undefined,
 };
 

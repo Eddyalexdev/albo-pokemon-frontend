@@ -64,18 +64,18 @@
     transform: translateY(0);
   }
 }
-.banner_battle_start {
+.banner--battle-start {
   background: var(--gold);
 }
-.banner_defeated {
+.banner--defeated {
   background: var(--crimson);
   color: var(--cream);
 }
-.banner_entered {
+.banner--entered {
   background: var(--forest);
   color: var(--cream);
 }
-.banner_battle_end {
+.banner--battle-end {
   background: var(--gold-deep);
   color: var(--cream);
   font-size: 1rem;
