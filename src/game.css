@@ -113,24 +113,6 @@ body {
 }
 
 /* ── LOBBY ────────────────────────────────────────── */
-.lobby-wrap {
-  position: relative;
-  min-height: 100vh;
-  padding: 1.5rem clamp(1rem, 4vw, 2.5rem) 3rem;
-  background-image: url('/assets/bg/pallet_town.png');
-  background-size: cover;
-  background-position: center;
-  background-attachment: fixed;
-  image-rendering: pixelated;
-}
-.lobby-wrap::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(180deg, rgba(253,248,238,0.85) 0%, rgba(253,248,238,0.95) 60%);
-  pointer-events: none;
-}
-.lobby-wrap > * { position: relative; }
 
 .lobby-header {
   display: flex;
@@ -168,40 +150,6 @@ body {
 .status-chip--ready { background: var(--gold); }
 .status-chip--battling { background: var(--crimson); color: var(--cream); }
 .status-chip--finished { background: var(--forest); color: var(--cream); }
-
-.lobby-stats {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 0.75rem;
-  background: var(--cream);
-  border: 3px solid var(--ink);
-  border-radius: 14px;
-  padding: 1rem;
-  box-shadow: var(--shadow);
-  margin-bottom: 1.25rem;
-}
-.lobby-stats > div { display: flex; flex-direction: column; gap: 0.2rem; }
-.lobby-stats span {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 0.7rem;
-  color: var(--gold-deep);
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-}
-.lobby-stats strong {
-  font-family: 'Bungee', sans-serif;
-  font-size: 0.95rem;
-  color: var(--ink);
-}
-@media (max-width: 640px) { .lobby-stats { grid-template-columns: 1fr; } }
-
-.lobby-players {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 1rem;
-  margin-bottom: 1.25rem;
-}
-@media (max-width: 720px) { .lobby-players { grid-template-columns: 1fr; } }
 
 .trainer-card {
   background: var(--cream);
@@ -476,31 +424,6 @@ body {
   font-size: 0.58rem;
   color: var(--ink);
   opacity: 0.85;
-}
-
-.lobby-actions {
-  display: flex;
-  gap: 0.75rem;
-  justify-content: center;
-  flex-wrap: wrap;
-  margin-top: 0.5rem;
-}
-
-.lobby-container {
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-start;
-  min-height: calc(100vh - 180px);
-  gap: 0.75rem;
-}
-
-.hint-line {
-  text-align: center;
-  color: var(--gold-deep);
-  font-style: italic;
-  font-family: 'Fraunces', serif;
-  margin-top: 1rem;
-  font-size: 0.95rem;
 }
 
 /* ── BATTLE SCENE ─────────────────────────────────── */

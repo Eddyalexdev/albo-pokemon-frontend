@@ -3,6 +3,7 @@ import { TrainerCard } from '@/components/molecules/TrainerCard';
 import { LobbyHeader } from '@/components/organisms/LobbyHeader';
 import { Button } from '@/components/atoms/Button';
 import { useLobby } from '../hooks/useLobby';
+import styles from './LobbyPage.module.css';
 
 export function LobbyPage() {
   const error = useBattleStore((s) => s.error);
@@ -31,7 +32,7 @@ export function LobbyPage() {
 
   return (
     <div className="game-root game-scroll">
-      <div className="lobby-wrap">
+      <div className={styles.lobbyWrap}>
         <LobbyHeader
           lobbyStatus={lobby?.status}
           playerNickname={nickname}
@@ -46,14 +47,14 @@ export function LobbyPage() {
         )}
 
         {connected && (
-          <div className="lobby-container">
-            <div className="lobby-stats">
+          <div className={styles.lobbyContainer}>
+            <div className={styles.lobbyStats}>
               <div><span>Estado</span><strong>{states[lobby?.status ?? "other"]}</strong></div>
               <div><span>Jugadores</span><strong>{lobby?.players.length ?? 0} / 2</strong></div>
               <div><span>Tu Nombre: </span><strong>{nickname}</strong></div>
             </div>
 
-            <div className="lobby-players">
+            <div className={styles.lobbyPlayers}>
               <TrainerCard
                 player={me}
                 label="Tú"
@@ -69,7 +70,7 @@ export function LobbyPage() {
               />
             </div>
 
-            <div className="lobby-actions">
+            <div className={styles.lobbyActions}>
               <Button
                 disabled={!canAssign}
                 onClick={handleAssign}
@@ -87,13 +88,13 @@ export function LobbyPage() {
             </div>
 
             {me?.team && me.team.length > 0 && !me.ready && (
-              <p className="hint-line">Revisá las stats y los movimientos antes de marcarte listo</p>
+              <p className={styles.hintLine}>Revisá las stats y los movimientos antes de marcarte listo</p>
             )}
             {me?.ready && !opponent?.ready && (
-              <p className="hint-line">Esperando al rival…</p>
+              <p className={styles.hintLine}>Esperando al rival…</p>
             )}
             {me?.ready && opponent?.ready && (
-              <p className="hint-line">¡Comenzando la batalla!</p>
+              <p className={styles.hintLine}>¡Comenzando la batalla!</p>
             )}
           </div>
         )}
