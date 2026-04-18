@@ -1,21 +1,22 @@
 import { useConfig } from '../hooks/useConfig';
 import { Button } from '@/components/atoms/Button';
 import { Input } from '@/components/atoms/Input';
+import styles from './ConfigPage.module.css';
 
 export function ConfigPage() {
   const { url, error, handleUrlChange, handleSave } = useConfig();
 
   return (
     <div className="game-root">
-      <div className="config-screen">
-        <div className="config-card">
+      <div className={styles.configScreen}>
+        <div className={styles.configCard}>
           <h1>Configuración</h1>
           <h2>Pokémon Stadium Lite</h2>
-          <p className="config-desc">
+          <p className={styles.configDesc}>
             Ingresá la URL del backend
           </p>
           {error && <div className="field-error">{error}</div>}
-          <div className="field">
+          <div className={styles.field}>
             <Input
               type="text"
               placeholder="http://localhost:8080"
