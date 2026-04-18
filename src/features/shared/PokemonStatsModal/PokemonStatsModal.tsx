@@ -1,5 +1,6 @@
 import type { Pokemon } from '@/domain/types/types';
 import { Button } from '@/components/atoms/Button';
+import styles from './PokemonStatsModal.module.css';
 
 interface Props {
   pokemon: Pokemon;
@@ -8,44 +9,44 @@ interface Props {
 
 export function PokemonStatsModal({ pokemon, onClose }: Props) {
   return (
-    <div className="modal-backdrop" onClick={onClose}>
-      <div className="modal" onClick={(e) => e.stopPropagation()}>
-        <div className="modal-header">
+    <div className={styles.modalBackdrop} onClick={onClose}>
+      <div className={styles.modal} onClick={(e) => e.stopPropagation()}>
+        <div className={styles.modalHeader}>
           <h2>{pokemon.name} #{String(pokemon.id).padStart(3, '0')}</h2>
           <Button onClick={onClose}>Cerrar</Button>
         </div>
-        <div className="modal-body">
-          <div className="dex-detail">
+        <div className={styles.modalBody}>
+          <div className={styles.dexDetail}>
             <img
               src={pokemon.sprite}
               alt={pokemon.name}
-              className="big-sprite"
+              className={styles.bigSprite}
             />
-            <div className="dx-name">{pokemon.name}</div>
-            <div className="dx-num">#{String(pokemon.id).padStart(3, '0')}</div>
+            <div className={styles.dxName}>{pokemon.name}</div>
+            <div className={styles.dxNum}>#{String(pokemon.id).padStart(3, '0')}</div>
             {pokemon.type.length > 0 && (
-              <div className="types">
+              <div className={styles.types}>
                 {pokemon.type.map((t) => (
-                  <span key={t} className="type-chip">{t}</span>
+                  <span key={t} className={styles.typeChip}>{t}</span>
                 ))}
               </div>
             )}
-            <div className="stats">
+            <div className={styles.stats}>
               {[
                 { label: 'HP', value: pokemon.hp, max: pokemon.maxHp },
                 { label: 'ATK', value: pokemon.attack },
                 { label: 'DEF', value: pokemon.defense },
                 { label: 'SPD', value: pokemon.speed },
               ].map(({ label, value, max }) => (
-                <div key={label} className="stat-row">
-                  <span className="stat-name">{label}</span>
-                  <div className="stat-bar">
+                <div key={label} className={styles.statRow}>
+                  <span className={styles.statName}>{label}</span>
+                  <div className={styles.statBar}>
                     <div
-                      className="stat-fill"
+                      className={styles.statFill}
                       style={{ width: max ? `${(value / max) * 100}%` : `${Math.min(100, value)}%` }}
                     />
                   </div>
-                  <span className="stat-val">{value}{max ? `/${max}` : ''}</span>
+                  <span className={styles.statVal}>{value}{max ? `/${max}` : ''}</span>
                 </div>
               ))}
             </div>
