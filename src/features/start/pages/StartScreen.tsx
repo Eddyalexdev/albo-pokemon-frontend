@@ -1,22 +1,23 @@
 import { useStart } from '../hooks/useStart';
 import { Button } from '@/components/atoms/Button';
 import { Input } from '@/components/atoms/Input';
+import styles from './StartScreen.module.css';
 
 export function StartScreen() {
   const { nickname, error, handleNicknameChange, handleContinue } = useStart();
 
   return (
     <div className="game-root">
-      <div className="start-screen">
-        <h1 className="start-title">
+      <div className={styles.startScreen}>
+        <h1 className={styles.startTitle}>
           Pokémon Stadium
           <small>Lite Edition</small>
         </h1>
-        <div className="nick-card">
+        <div className={styles.nickCard}>
           <h2>Agrega tu nickname para comenzar.</h2>
 
           {error && <div className="field-error">{error}</div>}
-          <div className="field">
+          <div className={styles.field}>
             <Input
               type="text"
               placeholder="Tu nickname"
@@ -28,7 +29,7 @@ export function StartScreen() {
             />
           </div>
           <Button onClick={handleContinue}>Continuar</Button>
-          <p className="hint">Juega contra otro entrenador en tiempo real</p>
+          <p className={styles.hint}>Juega contra otro entrenador en tiempo real</p>
         </div>
       </div>
     </div>
