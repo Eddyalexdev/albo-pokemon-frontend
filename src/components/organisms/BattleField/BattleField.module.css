@@ -18,12 +18,6 @@
   font-family: 'Bungee', sans-serif;
 }
 
-/* .hp-card still lives in game.css (ActiveBar molecule).
-   :global() lets us reach that descendant until ActiveBar is migrated. */
-.fieldActive :global(.hp-card) {
-  box-shadow: 0 0 0 4px var(--gold), 0 3px 0 var(--ink);
-}
-
 .fieldInfo {
   flex: 0 0 min(280px, 48%);
   display: flex;

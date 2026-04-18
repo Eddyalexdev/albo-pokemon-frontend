@@ -22,7 +22,7 @@ function BattleFieldInner({ player, role, active = false }: Props) {
   const alive = player.team.filter((p) => !p.defeated).length;
 
   return (
-    <div className={clsx(styles.field, roleClass, active && styles.fieldActive)}>
+    <div className={clsx(styles.field, roleClass)}>
       <div className={styles.fieldInfo}>
         <div className={styles.trainerLine}>
           <strong>{player.nickname}</strong>
@@ -30,7 +30,7 @@ function BattleFieldInner({ player, role, active = false }: Props) {
             {alive}/{player.team.length}
           </span>
         </div>
-        {activeMon && <ActiveBar pokemon={activeMon} />}
+        {activeMon && <ActiveBar pokemon={activeMon} active={active} />}
         <PokeballIndicator team={player.team} activeIndex={player.activeIndex} />
       </div>
       {activeMon && (

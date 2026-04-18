@@ -1,20 +1,25 @@
+import clsx from 'clsx';
 import type { Pokemon } from '@/domain/types/types';
+import styles from './ActiveBar.module.css';
 
 interface Props {
   pokemon: Pokemon;
+  active?: boolean;
 }
 
-export function ActiveBar({ pokemon }: Props) {
+export function ActiveBar({ pokemon, active = false }: Props) {
   const pct = Math.max(0, (pokemon.hp / pokemon.maxHp) * 100);
-  const hpColor = pct > 50 ? 'hp-high' : pct > 25 ? 'hp-mid' : 'hp-low';
+  const fillColor = pct > 50 ? styles.hpHigh : pct > 25 ? styles.hpMid : styles.hpLow;
 
   return (
-    <div className="hp-card">
-      <div className="hp-name">{pokemon.name}</div>
-      <div className="hp-bar-game">
-        <div className={`hp-fill-game ${hpColor}`} style={{ width: `${pct}%` }} />
+    <div className={clsx(styles.hpCard, active && styles.hpCardActive)}>
+      <div className={styles.hpName}>{pokemon.name}</div>
+      <div className={styles.hpBar}>
+        <div className={clsx(styles.hpFill, fillColor)} style={{ width: `${pct}%` }} />
       </div>
-      <div className="hp-numbers">{pokemon.hp} / {pokemon.maxHp}</div>
+      <div className={styles.hpNumbers}>
+        {pokemon.hp} / {pokemon.maxHp}
+      </div>
     </div>
   );
 }

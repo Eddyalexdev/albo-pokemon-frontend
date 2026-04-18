@@ -405,42 +405,6 @@ body {
 
 /* ── BATTLE SCENE ─────────────────────────────────── */
 
-.hp-card {
-  background: var(--cream);
-  border: 3px solid var(--ink);
-  border-radius: 12px;
-  padding: 0.65rem 0.85rem;
-  box-shadow: 0 3px 0 var(--ink);
-  transition: box-shadow 0.2s;
-}
-.hp-name {
-  font-family: 'Bungee', sans-serif;
-  font-size: 0.8rem;
-  text-transform: capitalize;
-  margin-bottom: 0.35rem;
-}
-.hp-bar-game {
-  height: 14px;
-  background: #e8dcc0;
-  border: 2px solid var(--ink);
-  border-radius: 8px;
-  overflow: hidden;
-}
-.hp-fill-game {
-  height: 100%;
-  transition: width 0.6s ease;
-}
-.hp-fill-game.hp-high { background: var(--forest); }
-.hp-fill-game.hp-mid { background: var(--gold); }
-.hp-fill-game.hp-low { background: var(--crimson); }
-.hp-numbers {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 0.7rem;
-  text-align: right;
-  color: var(--gold-deep);
-  margin-top: 0.3rem;
-}
-
 .pokeballs {
   display: flex;
   gap: 0.4rem;

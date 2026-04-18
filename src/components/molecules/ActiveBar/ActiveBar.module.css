@@ -1,0 +1,48 @@
+.hpCard {
+  background: var(--cream);
+  border: 3px solid var(--ink);
+  border-radius: 12px;
+  padding: 0.65rem 0.85rem;
+  box-shadow: 0 3px 0 var(--ink);
+  transition: box-shadow 0.2s;
+}
+.hpCardActive {
+  box-shadow: 0 0 0 4px var(--gold), 0 3px 0 var(--ink);
+}
+
+.hpName {
+  font-family: 'Bungee', sans-serif;
+  font-size: 0.8rem;
+  text-transform: capitalize;
+  margin-bottom: 0.35rem;
+}
+
+.hpBar {
+  height: 14px;
+  background: #e8dcc0;
+  border: 2px solid var(--ink);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.hpFill {
+  height: 100%;
+  transition: width 0.6s ease;
+}
+.hpHigh {
+  background: var(--forest);
+}
+.hpMid {
+  background: var(--gold);
+}
+.hpLow {
+  background: var(--crimson);
+}
+
+.hpNumbers {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.7rem;
+  text-align: right;
+  color: var(--gold-deep);
+  margin-top: 0.3rem;
+}
