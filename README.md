@@ -1,9 +1,9 @@
-# albo pokemon frontend
+# albo pokemon frontend by Eddy
 
-_by eddy_
+[![CI](https://github.com/Eddyalexdev/albo-pokemon-frontend/workflows/CI/badge.svg)](https://github.com/Eddyalexdev/albo-pokemon-frontend/actions)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
 ![Pokémon Stadium Lite](./public/screenshot.png)
-
 Battle against another trainer in real-time. Pick your team, attack, and become the champion.
 
 ## Tech Stack
