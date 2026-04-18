@@ -405,47 +405,6 @@ body {
 
 /* ── BATTLE SCENE ─────────────────────────────────── */
 
-.field {
-  display: flex;
-  align-items: flex-end;
-  gap: 1rem;
-  position: relative;
-}
-.field--opponent { flex-direction: row-reverse; justify-content: flex-start; }
-.field--self { flex-direction: row; }
-.field.is-empty {
-  justify-content: center;
-  align-items: center;
-  color: var(--gold-deep);
-  font-family: 'Bungee', sans-serif;
-}
-.field--active .hp-card {
-  box-shadow: 0 0 0 4px var(--gold), 0 3px 0 var(--ink);
-}
-
-.field-info {
-  flex: 0 0 min(280px, 48%);
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-}
-.trainer-line {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  background: var(--cream);
-  border: 3px solid var(--ink);
-  border-radius: 10px;
-  padding: 0.35rem 0.7rem;
-  font-family: 'Bungee', sans-serif;
-  font-size: 0.75rem;
-}
-.trainer-line .alive-count {
-  font-family: 'JetBrains Mono', monospace;
-  color: var(--gold-deep);
-  font-size: 0.7rem;
-}
-
 .hp-card {
   background: var(--cream);
   border: 3px solid var(--ink);
@@ -505,41 +464,6 @@ body {
 }
 .ball--out { background: var(--cream-soft); filter: grayscale(0.8); opacity: 0.6; }
 .ball--in { box-shadow: 0 0 0 3px var(--gold), 0 2px 0 var(--ink); }
-
-.platform {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: flex-end;
-  position: relative;
-  min-height: 140px;
-}
-.mon-sprite {
-  width: 120px;
-  height: 120px;
-  image-rendering: pixelated;
-  z-index: 2;
-  filter: drop-shadow(3px 4px 0 rgba(0,0,0,0.35));
-  animation: bounce 2.4s ease-in-out infinite;
-}
-.mon-sprite--opponent { transform: scaleX(-1); }
-@keyframes bounce {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-6px); }
-}
-.mon-sprite--opponent { animation-name: bounceFlip; }
-@keyframes bounceFlip {
-  0%, 100% { transform: translateY(0) scaleX(-1); }
-  50% { transform: translateY(-6px) scaleX(-1); }
-}
-.platform-shadow {
-  width: 130px;
-  height: 18px;
-  background: radial-gradient(ellipse, rgba(26,20,16,0.45) 0%, rgba(26,20,16,0) 70%);
-  margin-top: -4px;
-  border-radius: 50%;
-}
 
 .battle-log-box {
   background: var(--cream);

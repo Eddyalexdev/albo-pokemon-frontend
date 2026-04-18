@@ -1,7 +1,9 @@
+import clsx from 'clsx';
 import type { Player } from '@/domain/types/types';
 import { memo } from 'react';
 import { ActiveBar } from '@/components/molecules/ActiveBar';
 import { PokeballIndicator } from '@/components/molecules/PokeballIndicator';
+import styles from './BattleField.module.css';
 
 interface Props {
   player: Player | undefined;
@@ -10,28 +12,35 @@ interface Props {
 }
 
 function BattleFieldInner({ player, role, active = false }: Props) {
-  if (!player) return <div className={`field field--${role} is-empty`}>—</div>;
+  const roleClass = role === 'opponent' ? styles.fieldOpponent : styles.fieldSelf;
+
+  if (!player) {
+    return <div className={clsx(styles.field, roleClass, styles.isEmpty)}>—</div>;
+  }
+
   const activeMon = player.team[player.activeIndex];
   const alive = player.team.filter((p) => !p.defeated).length;
 
   return (
-    <div className={`field field--${role} ${active ? 'field--active' : ''}`}>
-      <div className="field-info">
-        <div className="trainer-line">
+    <div className={clsx(styles.field, roleClass, active && styles.fieldActive)}>
+      <div className={styles.fieldInfo}>
+        <div className={styles.trainerLine}>
           <strong>{player.nickname}</strong>
-          <span className="alive-count">{alive}/{player.team.length}</span>
+          <span className={styles.aliveCount}>
+            {alive}/{player.team.length}
+          </span>
         </div>
         {activeMon && <ActiveBar pokemon={activeMon} />}
         <PokeballIndicator team={player.team} activeIndex={player.activeIndex} />
       </div>
       {activeMon && (
-        <div className={`platform platform--${role}`}>
+        <div className={styles.platform}>
           <img
             src={activeMon.sprite}
             alt={activeMon.name}
-            className={`mon-sprite mon-sprite--${role}`}
+            className={clsx(styles.monSprite, role === 'opponent' && styles.monSpriteOpponent)}
           />
-          <div className="platform-shadow" />
+          <div className={styles.platformShadow} />
         </div>
       )}
     </div>
