@@ -1,34 +1,8 @@
-# albo-pokemon-frontend
+# albo pokemon frontend
 
-```
-                                          .
-                                        ./
-                              ..      ./
-                            .:. ::`:`.:.
-                          .::. ::  :  ::.:.
-                        .::`:: ::  :  : ::`:.
-                      .:::. ::`:.:-:  :`-: ::.
-                    .::::. ::`:.-.:::..::. ::.
-                  .::::::. ::`:(::`:|:|:):: ::.
-                .::::::. :: ::/  :!   :!\  : ::
-              .:: :::: :: ::/  /:|\   /:|:\  : :
-            .::. ::::: ::/  /:/ `\   /:` \`\  : .
-          .::. :. `::::/  /:/    \  /:    `\  :
-        .::. :.   `::/: /:/      \/:/      `\ :
-      .::`::.`.    `::/ /:        V        :\:
-    .::. :.::.`.   `::/:/                   :\:
-  .::. ::.:::.:.`. `::/:                   : `\:
-.::`::. ::.:.`:.`. .::/         n          :  `:
-:...::...::::.`:..::/        ____|____      :   :
-:..::....::.::`..::/       /   /   /\      :   :
-:\::.:::.:::.:.:::/        |   |   |  |     :   /
- \`. `:`..::.::`::/   _____/    |   |  |_____:  /
-  `._`.__`:_`./   /\   /      /    |  |      / /
-    `.  .   /   /___\ |  ___/     _/   |_____/_/
-              /_/    \_________/
+_by eddy_
 
-         ⚔️ Pokémon Stadium Lite ⚔️
-```
+![Pokémon Stadium Lite](./public/screenshot.png)
 
 Battle against another trainer in real-time. Pick your team, attack, and become the champion.
 
@@ -60,21 +34,21 @@ src/
 ├── quarks/              # Design tokens (colors, spacing, typography)
 ├── components/
 │   ├── atoms/           # Button, Input, Label
-│   ├── molecules/       # StatusChip, TrainerCard, ActiveBar, PokeballIndicator
-│   └── organisms/       # BattleField, LobbyHeader, BattleLog, GameErrorBoundary
+│   ├── molecules/        # StatusChip, TrainerCard, ActiveBar, PokeballIndicator
+│   └── organisms/        # BattleField, LobbyHeader, BattleLog, GameErrorBoundary
 ├── features/
 │   ├── config/          # Backend URL configuration
-│   ├── start/           # Nickname entry
-│   ├── lobby/           # Lobby and matchmaking
-│   ├── battle/          # Battle arena and turn management
-│   └── shared/          # useMusic, PokemonStatsModal
+│   ├── start/            # Nickname entry
+│   ├── lobby/            # Lobby and matchmaking
+│   ├── battle/           # Battle arena and turn management
+│   └── shared/           # useMusic, PokemonStatsModal
 ├── infrastructure/
-│   ├── sockets/         # SocketBattleGateway (multi-lobby ready)
-│   ├── storage/         # configStorage (localStorage)
-│   └── api/             # catalogApi
+│   ├── sockets/          # SocketBattleGateway (multi-lobby ready)
+│   ├── storage/           # configStorage (localStorage)
+│   └── api/              # catalogApi
 └── domain/
-    ├── types/           # Lobby, Player, Pokemon, TurnRecord
-    └── repositories/    # BattleGateway port
+    ├── types/            # Lobby, Player, Pokemon, TurnRecord
+    └── repositories/     # BattleGateway port
 ```
 
 ## Features
