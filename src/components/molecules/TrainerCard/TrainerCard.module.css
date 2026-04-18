@@ -1,1 +1,264 @@
-/* Uses global .trainer-card, .team-row, .team-mon classes from game.css */
+/* ── TRAINER CARD ──────────────────────────────────── */
+
+.trainerCard {
+  background: var(--cream);
+  border: 4px solid var(--ink);
+  border-radius: 16px;
+  padding: 1.1rem;
+  box-shadow: var(--shadow);
+  position: relative;
+  min-height: 540px;
+  display: flex;
+  flex-direction: column;
+}
+.trainerCardMe {
+  border-color: var(--crimson);
+}
+.trainerCardOpponent {
+  border-color: var(--gold-deep);
+}
+.trainerCard.isEmpty {
+  opacity: 0.8;
+}
+
+.trainerCardContainer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+}
+
+.trainerCard header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+}
+.trainerCard h3 {
+  font-size: 0.9rem;
+  color: var(--ink);
+}
+.nick {
+  color: var(--crimson);
+}
+.trainerCardOpponent .nick {
+  color: var(--gold-deep);
+}
+
+.emptyText {
+  color: var(--gold-deep);
+  font-style: italic;
+  text-align: center;
+  padding: 1.5rem 0;
+  font-family: 'Fraunces', serif;
+}
+
+/* ── READY CHIP ────────────────────────────────────── */
+
+.readyChip {
+  font-family: 'Bungee', sans-serif;
+  font-size: 0.7rem;
+  padding: 0.3rem 0.7rem;
+  border-radius: 999px;
+  border: 2px solid var(--ink);
+  text-transform: uppercase;
+}
+.readyChipOn {
+  background: var(--forest);
+  color: var(--cream);
+}
+.readyChipOff {
+  background: var(--cream-soft);
+  color: var(--ink);
+}
+
+/* ── TEAM GRID ─────────────────────────────────────── */
+
+.teamGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.85rem;
+  margin-top: 0.75rem;
+}
+@media (max-width: 900px) {
+  .teamGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ── MON TILE ──────────────────────────────────────── */
+
+.monTile {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.55rem;
+  background: var(--cream-soft);
+  border: 3px solid var(--ink);
+  border-radius: 14px;
+  padding: 0.75rem 0.7rem 0.85rem;
+  box-shadow: 0 3px 0 var(--ink);
+  position: relative;
+  transition: transform 120ms ease;
+}
+.monTile:hover {
+  transform: translateY(-2px);
+}
+.monTileDefeated {
+  opacity: 0.55;
+  filter: grayscale(0.8);
+}
+
+.monTileHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.4rem;
+}
+.monDex {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.7rem;
+  color: var(--gold-deep);
+  letter-spacing: 0.04em;
+}
+.monName {
+  font-family: 'Bungee', sans-serif;
+  font-size: 0.95rem;
+  text-transform: capitalize;
+  color: var(--ink);
+  line-height: 1;
+  flex: 1;
+  text-align: right;
+}
+
+.monTileSprite {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: radial-gradient(circle at 50% 65%, var(--cream) 0%, transparent 70%);
+  border-radius: 10px;
+  padding: 0.3rem 0;
+}
+.monTileSprite img {
+  width: 96px;
+  height: 96px;
+  image-rendering: pixelated;
+  filter: drop-shadow(0 3px 0 rgba(0, 0, 0, 0.15));
+}
+
+/* ── TYPES ─────────────────────────────────────────── */
+
+.monTypes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  justify-content: center;
+}
+.typePill {
+  font-family: 'Bungee', sans-serif;
+  font-size: 0.6rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  border: 2px solid var(--ink);
+  color: var(--ink);
+  background: var(--cream);
+  box-shadow: 0 1px 0 var(--ink);
+}
+.typeNormal { background: #c6c6a7; }
+.typeFire { background: #f5ac78; }
+.typeWater { background: #9db7f5; }
+.typeElectric { background: #fae078; }
+.typeGrass { background: #a7db8d; }
+.typeIce { background: #bce6e6; }
+.typeFighting { background: #d67873; }
+.typePoison { background: #c183c1; }
+.typeGround { background: #ebd69d; }
+.typeFlying { background: #c6b7f5; }
+.typePsychic { background: #fa92b2; }
+.typeBug { background: #c6d16e; }
+.typeRock { background: #d1c17d; }
+.typeGhost { background: #a292bc; }
+.typeDragon { background: #a27dfa; color: var(--cream); }
+.typeDark { background: #a29288; color: var(--cream); }
+.typeSteel { background: #d1d1e0; }
+.typeFairy { background: #f4bdc9; }
+
+/* ── STATS ─────────────────────────────────────────── */
+
+.monStatsGrid {
+  display: grid;
+  gap: 0.32rem;
+}
+.statRow {
+  display: grid;
+  grid-template-columns: 30px 1fr 36px;
+  align-items: center;
+  gap: 0.4rem;
+}
+.statName {
+  font-family: 'Bungee', sans-serif;
+  font-size: 0.6rem;
+  color: var(--ink);
+}
+.statBar {
+  background: var(--cream);
+  border: 2px solid var(--ink);
+  height: 8px;
+  border-radius: 999px;
+  overflow: hidden;
+}
+.statFill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--gold) 0%, var(--crimson) 100%);
+  transition: width 240ms ease;
+}
+.statVal {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.65rem;
+  color: var(--gold-deep);
+  text-align: right;
+}
+
+/* ── SKELETON ──────────────────────────────────────── */
+
+@keyframes skPulse {
+  0%, 100% { opacity: 0.55; }
+  50% { opacity: 1; }
+}
+
+.monTileSkeleton {
+  cursor: progress;
+}
+.monTileSkeleton:hover {
+  transform: none;
+}
+
+.skBar,
+.skCircle,
+.skPill {
+  display: inline-block;
+  background: linear-gradient(90deg, var(--cream) 0%, #d8d4c5 50%, var(--cream) 100%);
+  background-size: 200% 100%;
+  border: 2px solid var(--ink);
+  border-radius: 6px;
+  animation: skPulse 1.2s ease-in-out infinite;
+}
+.skBarXxs { width: 22px; height: 10px; }
+.skBarXs { width: 36px; height: 10px; }
+.skBarSm { width: 70px; height: 12px; }
+.skBarBar { width: 100%; height: 8px; border-radius: 999px; }
+.skBarRow { width: 100%; height: 22px; border-radius: 8px; }
+
+.skCircle {
+  width: 88px;
+  height: 88px;
+  border-radius: 50%;
+}
+
+.skPill {
+  width: 56px;
+  height: 18px;
+  border-radius: 999px;
+}
