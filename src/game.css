@@ -405,30 +405,6 @@ body {
 
 /* ── BATTLE SCENE ─────────────────────────────────── */
 
-.pokeballs {
-  display: flex;
-  gap: 0.4rem;
-  padding: 0.25rem 0.5rem;
-}
-.ball {
-  width: 14px;
-  height: 14px;
-  border-radius: 50%;
-  background: var(--crimson);
-  border: 2px solid var(--ink);
-  position: relative;
-  box-shadow: 0 2px 0 var(--ink);
-}
-.ball::after {
-  content: '';
-  position: absolute;
-  inset: 40% 0 auto 0;
-  height: 2px;
-  background: var(--ink);
-}
-.ball--out { background: var(--cream-soft); filter: grayscale(0.8); opacity: 0.6; }
-.ball--in { box-shadow: 0 0 0 3px var(--gold), 0 2px 0 var(--ink); }
-
 .battle-log-box {
   background: var(--cream);
   border: 3px solid var(--ink);
