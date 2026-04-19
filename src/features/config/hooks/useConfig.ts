@@ -22,8 +22,14 @@ export function useConfig() {
       setError('Ingresá una URL válida');
       return;
     }
-    if (!trimmed.startsWith('http')) {
-      setError('La URL debe comenzar con http:// o https://');
+    try {
+      const parsed = new URL(trimmed);
+      if (!['http:', 'https:'].includes(parsed.protocol)) {
+        setError('La URL debe comenzar con http:// o https://');
+        return;
+      }
+    } catch {
+      setError('URL inválida');
       return;
     }
     configStorage.setBaseUrl(trimmed);

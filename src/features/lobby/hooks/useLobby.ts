@@ -21,6 +21,7 @@ export function useLobby() {
 
   const nickname = configStorage.getNickname() ?? '';
   const [isAssigning, setIsAssigning] = useState(false);
+  const [assignError, setAssignError] = useState('');
 
   useEffect(() => {
     const baseUrl = configStorage.getBaseUrl();
@@ -49,13 +50,16 @@ export function useLobby() {
   }, [me?.team.length]);
 
   useEffect(() => {
-    if (playerId && me && me.team.length === 0 && !isAssigning) {
+    if (playerId && me && me.team.length === 0 && !isAssigning && !assignError) {
       setIsAssigning(true);
       assignPokemon()
-        .catch(() => setIsAssigning(false))
+        .catch((err) => {
+          setIsAssigning(false);
+          setAssignError(err instanceof Error ? err.message : 'Error al asignar equipo');
+        })
         .finally(() => setIsAssigning(false));
     }
-  }, [playerId, me?.team.length, isAssigning, assignPokemon, me]);
+  }, [playerId, me?.team.length, isAssigning, assignPokemon, me, assignError]);
 
   const handleAssign = useCallback(async () => {
     setIsAssigning(true);
@@ -82,6 +86,7 @@ export function useLobby() {
     canAssign,
     canReady,
     isAssigning,
+    assignError,
     muted,
     // actions
     toggleMusic,

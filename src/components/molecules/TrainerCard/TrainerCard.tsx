@@ -11,6 +11,8 @@ interface Props {
   onPokemonClick?: (pokemon: Pokemon) => void;
 }
 
+// Pokémon stats range 0-255 in official games
+// We use 200 for HP (slightly above average) and 180 for other stats as display maximums
 const STAT_MAX = { hp: 200, attack: 180, defense: 180, speed: 180 } as const;
 
 const ACCENT_CLASSES: Record<Props['accent'], string> = {

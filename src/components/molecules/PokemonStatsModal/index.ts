@@ -1,0 +1,1 @@
+export { PokemonStatsModal } from './PokemonStatsModal';

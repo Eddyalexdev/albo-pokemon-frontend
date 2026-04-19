@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { useBattleStore } from '@/features/battle/store';
 import { TrainerCard } from '@/components/molecules/TrainerCard';
 import { LobbyHeader } from '@/components/organisms/LobbyHeader';
-import { PokemonStatsModal } from '@/features/shared/PokemonStatsModal';
+import { PokemonStatsModal } from '@/components/molecules/PokemonStatsModal';
 import { Button } from '@/components/atoms/Button';
 import { useLobby } from '../hooks/useLobby';
 import type { Pokemon } from '@/domain/types/types';
@@ -27,6 +27,7 @@ export function LobbyPage() {
     opponent,
     canReady,
     isAssigning,
+    assignError,
     muted,
     toggleMusic,
     handleReady,
@@ -47,6 +48,7 @@ export function LobbyPage() {
         />
 
         {error && <div className="game-alert">{error}</div>}
+        {assignError && <div className="field-error">{assignError}</div>}
 
         {!connected && (
           <div className="game-info">Conectando al servidor…</div>

@@ -233,16 +233,28 @@ export const useBattleStore = create<BattleState>((set, get) => ({
   },
 
   async joinLobby(nickname: string, lobbyId?: string) {
-    const res = await gateway.joinLobby(nickname, lobbyId);
-    set({ playerId: res.playerId, lobbyId: res.lobbyId, log: [], banner: null, error: null });
+    try {
+      const res = await gateway.joinLobby(nickname, lobbyId);
+      set({ playerId: res.playerId, lobbyId: res.lobbyId, log: [], banner: null, error: null });
+    } catch (err) {
+      set({ error: err instanceof Error ? err.message : 'Error joining lobby' });
+    }
   },
 
   async assignPokemon() {
-    await gateway.assignPokemon();
+    try {
+      await gateway.assignPokemon();
+    } catch (err) {
+      set({ error: err instanceof Error ? err.message : 'Error assigning Pokemon' });
+    }
   },
 
   async ready() {
-    await gateway.ready();
+    try {
+      await gateway.ready();
+    } catch (err) {
+      set({ error: err instanceof Error ? err.message : 'Error readying up' });
+    }
   },
 
   async attack() {
@@ -251,14 +263,22 @@ export const useBattleStore = create<BattleState>((set, get) => ({
       set({ error: 'Not your turn' });
       return;
     }
-    await gateway.attack();
+    try {
+      await gateway.attack();
+    } catch (err) {
+      set({ error: err instanceof Error ? err.message : 'Attack failed' });
+    }
   },
 
   async resetLobby() {
     const { lobbyId } = get();
     if (!lobbyId) return;
-    await gateway.resetLobby(lobbyId);
-    set({ playerId: null, lobbyId: null, lobby: null, log: [], banner: null, error: null });
+    try {
+      await gateway.resetLobby(lobbyId);
+      set({ playerId: null, lobbyId: null, lobby: null, log: [], banner: null, error: null });
+    } catch (err) {
+      set({ error: err instanceof Error ? err.message : 'Error resetting lobby' });
+    }
   },
 
   dismissBanner() {
