@@ -4,6 +4,8 @@ import { useBattleStore } from '@/features/battle/store';
 import { configStorage } from '@/infrastructure/storage/configStorage';
 import { useMusic } from '@/features/shared/useMusic';
 
+const TEAM_SIZE = 3;
+
 export function useLobby() {
   const navigate = useNavigate();
   const {
@@ -43,7 +45,7 @@ export function useLobby() {
   const me = lobby?.players.find((p) => p.id === playerId);
   const opponent = lobby?.players.find((p) => p.id !== playerId);
   const canAssign = !!me && me.team.length === 0 && !isAssigning;
-  const canReady = !!me && me.team.length === 3 && !me.ready;
+  const canReady = !!me && me.team.length === TEAM_SIZE && !me.ready;
 
   useEffect(() => {
     if ((me?.team.length ?? 0) > 0) setIsAssigning(false);

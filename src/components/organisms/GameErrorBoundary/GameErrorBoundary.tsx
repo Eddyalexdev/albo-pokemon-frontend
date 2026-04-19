@@ -3,7 +3,6 @@ import styles from './GameErrorBoundary.module.css';
 
 interface Props {
   children: ReactNode;
-  fallback?: ReactNode;
 }
 
 interface State {
@@ -27,7 +26,6 @@ export class GameErrorBoundary extends Component<Props, State> {
 
   override render(): ReactNode {
     if (this.state.hasError) {
-      if (this.props.fallback) return this.props.fallback;
       return (
         <div className={styles.errorScreen}>
           <div className={styles.errorCard}>
