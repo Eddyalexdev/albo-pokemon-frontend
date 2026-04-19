@@ -8,6 +8,7 @@ interface Props {
   accent: 'me' | 'opponent';
   empty: string;
   loading?: boolean;
+  onPokemonClick?: (pokemon: Pokemon) => void;
 }
 
 const STAT_MAX = { hp: 200, attack: 180, defense: 180, speed: 180 } as const;
@@ -38,7 +39,7 @@ const TYPE_CLASSES: Record<string, string | undefined> = {
   fairy: styles.typeFairy,
 };
 
-export function TrainerCard({ player, label, accent, empty, loading = false }: Props) {
+export function TrainerCard({ player, label, accent, empty, loading = false, onPokemonClick }: Props) {
   const accentClass = ACCENT_CLASSES[accent];
 
   if (!player) {
@@ -74,7 +75,7 @@ export function TrainerCard({ player, label, accent, empty, loading = false }: P
       ) : (
         <div className={styles.teamGrid}>
           {player.team.map((p) => (
-            <PokemonTile key={p.id} pokemon={p} />
+            <PokemonTile key={p.id} pokemon={p} {...(onPokemonClick && { onPokemonClick })} />
           ))}
         </div>
       )}
@@ -82,10 +83,16 @@ export function TrainerCard({ player, label, accent, empty, loading = false }: P
   );
 }
 
-function PokemonTile({ pokemon }: { pokemon: Pokemon }) {
+function PokemonTile({ pokemon, onPokemonClick }: { pokemon: Pokemon; onPokemonClick?: (pokemon: Pokemon) => void }) {
   const dexId = String(pokemon.id).padStart(3, '0');
   return (
-    <article className={clsx(styles.monTile, pokemon.defeated && styles.monTileDefeated)}>
+    <article
+      className={clsx(styles.monTile, pokemon.defeated && styles.monTileDefeated)}
+      onClick={() => onPokemonClick?.(pokemon)}
+      role="button"
+      tabIndex={0}
+      onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') onPokemonClick?.(pokemon); }}
+    >
       <div className={styles.monTileHead}>
         <span className={styles.monDex}>#{dexId}</span>
         <span className={styles.monName}>{pokemon.name}</span>

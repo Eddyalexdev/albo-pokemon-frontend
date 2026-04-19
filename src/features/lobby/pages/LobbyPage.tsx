@@ -1,11 +1,15 @@
+import { useState } from 'react';
 import { useBattleStore } from '@/features/battle/store';
 import { TrainerCard } from '@/components/molecules/TrainerCard';
 import { LobbyHeader } from '@/components/organisms/LobbyHeader';
+import { PokemonStatsModal } from '@/features/shared/PokemonStatsModal';
 import { Button } from '@/components/atoms/Button';
 import { useLobby } from '../hooks/useLobby';
+import type { Pokemon } from '@/domain/types/types';
 import styles from './LobbyPage.module.css';
 
 export function LobbyPage() {
+  const [selectedPokemon, setSelectedPokemon] = useState<Pokemon | null>(null);
   const error = useBattleStore((s) => s.error);
   const states: Record<string, string> = {
     "waiting": "Esperando...",
@@ -21,14 +25,16 @@ export function LobbyPage() {
     nickname,
     me,
     opponent,
-    canAssign,
     canReady,
     isAssigning,
     muted,
     toggleMusic,
-    handleAssign,
     handleReady,
   } = useLobby();
+
+  const handlePokemonClick = (pokemon: Pokemon) => {
+    setSelectedPokemon(pokemon);
+  };
 
   return (
     <div className="game-root game-scroll">
@@ -61,23 +67,18 @@ export function LobbyPage() {
                 accent="me"
                 empty="Uniéndote al lobby..."
                 loading={isAssigning}
+                onPokemonClick={handlePokemonClick}
               />
               <TrainerCard
                 player={opponent}
                 label="Rival"
                 accent="opponent"
                 empty="Esperando un segundo entrenador…"
+                onPokemonClick={handlePokemonClick}
               />
             </div>
 
             <div className={styles.lobbyActions}>
-              <Button
-                disabled={!canAssign}
-                onClick={handleAssign}
-                variant="gold"
-              >
-                Asignar equipo al azar
-              </Button>
               <Button
                 disabled={!canReady}
                 onClick={handleReady}
@@ -99,6 +100,12 @@ export function LobbyPage() {
           </div>
         )}
       </div>
+      {selectedPokemon && (
+        <PokemonStatsModal
+          pokemon={selectedPokemon}
+          onClose={() => setSelectedPokemon(null)}
+        />
+      )}
     </div>
   );
 }

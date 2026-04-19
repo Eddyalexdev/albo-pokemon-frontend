@@ -48,6 +48,15 @@ export function useLobby() {
     if ((me?.team.length ?? 0) > 0) setIsAssigning(false);
   }, [me?.team.length]);
 
+  useEffect(() => {
+    if (playerId && me && me.team.length === 0 && !isAssigning) {
+      setIsAssigning(true);
+      assignPokemon()
+        .catch(() => setIsAssigning(false))
+        .finally(() => setIsAssigning(false));
+    }
+  }, [playerId, me?.team.length, isAssigning, assignPokemon, me]);
+
   const handleAssign = useCallback(async () => {
     setIsAssigning(true);
     try {
