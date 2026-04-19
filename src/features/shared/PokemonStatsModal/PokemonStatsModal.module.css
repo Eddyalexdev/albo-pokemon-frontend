@@ -40,11 +40,14 @@
 .modalHeader h2 {
   font-size: 1rem;
 }
-.modalHeader button {
-  padding: 0.4rem 0.85rem !important;
-  font-size: 0.7rem !important;
-  background: var(--cream) !important;
-  color: var(--ink) !important;
+.modal .modalHeader button {
+  padding: 0.4rem 0.85rem;
+  font-size: 0.7rem;
+  background: var(--cream);
+  color: var(--ink);
+  border: 3px solid var(--ink);
+  border-radius: 12px;
+  box-shadow: 0 2px 0 var(--ink);
 }
 
 .modalBody {

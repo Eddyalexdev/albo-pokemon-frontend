@@ -51,7 +51,7 @@ export function TrainerCard({ player, label, accent, empty, loading = false, onP
         </div>
       </div>
     );
-  }
+}
 
   const showSkeletons = loading && player.team.length === 0;
 
@@ -86,12 +86,11 @@ export function TrainerCard({ player, label, accent, empty, loading = false, onP
 function PokemonTile({ pokemon, onPokemonClick }: { pokemon: Pokemon; onPokemonClick?: (pokemon: Pokemon) => void }) {
   const dexId = String(pokemon.id).padStart(3, '0');
   return (
-    <article
+    <button
+      type="button"
       className={clsx(styles.monTile, pokemon.defeated && styles.monTileDefeated)}
       onClick={() => onPokemonClick?.(pokemon)}
-      role="button"
-      tabIndex={0}
-      onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') onPokemonClick?.(pokemon); }}
+      aria-label={`Ver detalles de ${pokemon.name}`}
     >
       <div className={styles.monTileHead}>
         <span className={styles.monDex}>#{dexId}</span>
@@ -121,7 +120,7 @@ function PokemonTile({ pokemon, onPokemonClick }: { pokemon: Pokemon; onPokemonC
         <Stat label="DEF" value={pokemon.defense} max={STAT_MAX.defense} />
         <Stat label="SPD" value={pokemon.speed}   max={STAT_MAX.speed} />
       </div>
-    </article>
+    </button>
   );
 }
 
