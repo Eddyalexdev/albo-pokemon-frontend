@@ -11,7 +11,6 @@ function RequireBaseUrl({ children }: { children: React.ReactNode }) {
 }
 
 function RequireNickname({ children }: { children: React.ReactNode }) {
-  if (!configStorage.getBaseUrl()) return <Navigate to="/config" replace />;
   if (!configStorage.getNickname()) return <Navigate to="/" replace />;
   return <>{children}</>;
 }

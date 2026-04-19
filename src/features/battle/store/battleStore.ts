@@ -1,7 +1,54 @@
 import { create } from 'zustand';
+import { z } from 'zod';
 import type { BattleGateway } from '@/domain/repositories/BattleGateway';
 import type { Lobby } from '@/domain/types/types';
 import { SocketBattleGateway } from '@/infrastructure/sockets/SocketBattleGateway';
+
+// --- Zod Schemas for runtime validation of server-sent socket data ---
+
+const PokemonSchema = z.object({
+  id: z.number(),
+  name: z.string(),
+  type: z.array(z.string()),
+  hp: z.number(),
+  maxHp: z.number(),
+  attack: z.number(),
+  defense: z.number(),
+  speed: z.number(),
+  sprite: z.string(),
+  defeated: z.boolean(),
+});
+
+const PlayerSchema = z.object({
+  id: z.string(),
+  socketId: z.string(),
+  nickname: z.string(),
+  team: z.array(PokemonSchema),
+  activeIndex: z.number(),
+  ready: z.boolean(),
+});
+
+const LobbySchema = z.object({
+  id: z.string(),
+  status: z.enum(['waiting', 'ready', 'battling', 'finished']),
+  players: z.array(PlayerSchema),
+  currentTurnPlayerId: z.string().nullable(),
+  winnerPlayerId: z.string().nullable(),
+  createdAt: z.string(),
+  updatedAt: z.string(),
+});
+
+const TurnRecordSchema = z.object({
+  turnNumber: z.number(),
+  attackerPlayerId: z.string(),
+  defenderPlayerId: z.string(),
+  attackerPokemonId: z.number(),
+  defenderPokemonId: z.number(),
+  damage: z.number(),
+  defenderHpAfter: z.number(),
+  defenderDefeated: z.boolean(),
+  timestamp: z.string(),
+});
 
 export interface LogEntry {
   id: number;
@@ -51,9 +98,24 @@ function playerNick(lobby: Lobby, playerId: string): string {
 }
 
 function bindListeners(set: (partial: BattleState | Partial<BattleState> | ((state: BattleState) => BattleState | Partial<BattleState>)) => void, _get: () => BattleState) {
-  gateway.onLobbyStatus((lobby) => set({ lobby }));
+  gateway.onLobbyStatus((data) => {
+    const result = LobbySchema.safeParse(data);
+    if (!result.success) {
+      console.error('Invalid lobby data:', result.error);
+      set({ error: 'Datos del lobby inválidos' });
+      return;
+    }
+    set({ lobby: result.data });
+  });
 
-  gateway.onBattleStart((lobby) => {
+  gateway.onBattleStart((data) => {
+    const result = LobbySchema.safeParse(data);
+    if (!result.success) {
+      console.error('Invalid lobby data:', result.error);
+      set({ error: 'Datos del lobby inválidos' });
+      return;
+    }
+    const lobby = result.data;
     const entry: LogEntry = {
       id: nextId(),
       kind: 'battle_start',
@@ -67,6 +129,18 @@ function bindListeners(set: (partial: BattleState | Partial<BattleState> | ((sta
   });
 
   gateway.onTurnResult(({ lobby, turn }) => {
+    const lobbyResult = LobbySchema.safeParse(lobby);
+    if (!lobbyResult.success) {
+      console.error('Invalid lobby data:', lobbyResult.error);
+      set({ error: 'Datos del lobby inválidos' });
+      return;
+    }
+    const turnResult = TurnRecordSchema.safeParse(turn);
+    if (!turnResult.success) {
+      console.error('Invalid turn data:', turnResult.error);
+      set({ error: 'Datos del turno inválidos' });
+      return;
+    }
     const entry: LogEntry = {
       id: nextId(),
       kind: 'turn',
@@ -76,39 +150,57 @@ function bindListeners(set: (partial: BattleState | Partial<BattleState> | ((sta
   });
 
   gateway.onPokemonDefeated(({ lobby, playerId, pokemonId }) => {
+    const result = LobbySchema.safeParse(lobby);
+    if (!result.success) {
+      console.error('Invalid lobby data:', result.error);
+      set({ error: 'Datos del lobby inválidos' });
+      return;
+    }
     const entry: LogEntry = {
       id: nextId(),
       kind: 'defeated',
       message: `¡${pokemonName(lobby, playerId, pokemonId)} de ${playerNick(lobby, playerId)} fue derrotado!`,
     };
     set((s) => ({
-      lobby,
+      lobby: result.data,
       log: [...s.log, entry],
       banner: { kind: entry.kind, message: entry.message },
     }));
   });
 
   gateway.onPokemonEntered(({ lobby, playerId, pokemonId }) => {
+    const result = LobbySchema.safeParse(lobby);
+    if (!result.success) {
+      console.error('Invalid lobby data:', result.error);
+      set({ error: 'Datos del lobby inválidos' });
+      return;
+    }
     const entry: LogEntry = {
       id: nextId(),
       kind: 'entered',
       message: `${playerNick(lobby, playerId)} envía a ${pokemonName(lobby, playerId, pokemonId)}.`,
     };
     set((s) => ({
-      lobby,
+      lobby: result.data,
       log: [...s.log, entry],
       banner: { kind: entry.kind, message: entry.message },
     }));
   });
 
   gateway.onBattleEnd(({ lobby, winnerPlayerId }) => {
+    const result = LobbySchema.safeParse(lobby);
+    if (!result.success) {
+      console.error('Invalid lobby data:', result.error);
+      set({ error: 'Datos del lobby inválidos' });
+      return;
+    }
     const entry: LogEntry = {
       id: nextId(),
       kind: 'battle_end',
       message: `¡${playerNick(lobby, winnerPlayerId)} gana la batalla!`,
     };
     set((s) => ({
-      lobby,
+      lobby: result.data,
       log: [...s.log, entry],
       banner: { kind: entry.kind, message: entry.message },
     }));
