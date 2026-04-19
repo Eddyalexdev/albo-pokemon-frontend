@@ -6,6 +6,7 @@ import type {
   PokemonEnteredEvent,
 } from '@/domain/repositories/BattleGateway';
 import type { Lobby, TurnRecord } from '@/domain/types/types';
+import { SOCKET_EVENTS } from '@/domain/constants';
 
 export class SocketBattleGateway implements BattleGateway {
   private socket: Socket | null = null;
@@ -29,51 +30,51 @@ export class SocketBattleGateway implements BattleGateway {
   }
 
   joinLobby(nickname: string, lobbyId?: string): Promise<{ playerId: string; lobbyId: string }> {
-    return this.emitWithAck('join_lobby', { nickname, lobbyId });
+    return this.emitWithAck(SOCKET_EVENTS.JOIN_LOBBY, { nickname, lobbyId });
   }
 
   assignPokemon(): Promise<void> {
-    return this.emitWithAck('assign_pokemon', {});
+    return this.emitWithAck(SOCKET_EVENTS.ASSIGN_POKEMON, {});
   }
 
   ready(): Promise<void> {
-    return this.emitWithAck('ready', {});
+    return this.emitWithAck(SOCKET_EVENTS.READY, {});
   }
 
   attack(): Promise<void> {
-    return this.emitWithAck('attack', {});
+    return this.emitWithAck(SOCKET_EVENTS.ATTACK, {});
   }
 
   resetLobby(lobbyId: string): Promise<void> {
-    return this.emitWithAck('reset_lobby', { lobbyId });
+    return this.emitWithAck(SOCKET_EVENTS.RESET_LOBBY, { lobbyId });
   }
 
   onLobbyStatus(cb: (lobby: Lobby) => void): () => void {
-    return this.on('lobby_status', cb);
+    return this.on(SOCKET_EVENTS.LOBBY_STATUS, cb);
   }
 
   onBattleStart(cb: (lobby: Lobby) => void): () => void {
-    return this.on('battle_start', cb);
+    return this.on(SOCKET_EVENTS.BATTLE_START, cb);
   }
 
   onTurnResult(cb: (p: { lobby: Lobby; turn: TurnRecord }) => void): () => void {
-    return this.on('turn_result', cb);
+    return this.on(SOCKET_EVENTS.TURN_RESULT, cb);
   }
 
   onPokemonDefeated(cb: (p: PokemonDefeatedEvent) => void): () => void {
-    return this.on('pokemon_defeated', cb);
+    return this.on(SOCKET_EVENTS.POKEMON_DEFEATED, cb);
   }
 
   onPokemonEntered(cb: (p: PokemonEnteredEvent) => void): () => void {
-    return this.on('pokemon_entered', cb);
+    return this.on(SOCKET_EVENTS.POKEMON_ENTERED, cb);
   }
 
   onBattleEnd(cb: (p: BattleEndEvent) => void): () => void {
-    return this.on('battle_end', cb);
+    return this.on(SOCKET_EVENTS.BATTLE_END, cb);
   }
 
   onError(cb: (p: { code?: string; message: string }) => void): () => void {
-    return this.on('error_event', cb);
+    return this.on(SOCKET_EVENTS.ERROR_EVENT, cb);
   }
 
   private on<T>(event: string, cb: (payload: T) => void): () => void {

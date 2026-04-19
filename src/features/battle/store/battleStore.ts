@@ -1,54 +1,13 @@
 import { create } from 'zustand';
-import { z } from 'zod';
 import type { BattleGateway } from '@/domain/repositories/BattleGateway';
 import type { Lobby } from '@/domain/types/types';
 import { SocketBattleGateway } from '@/infrastructure/sockets/SocketBattleGateway';
+import {
+  LobbySchema,
+  TurnRecordSchema,
+} from './battleStore.schemas';
 
-// --- Zod Schemas for runtime validation of server-sent socket data ---
-
-const PokemonSchema = z.object({
-  id: z.number(),
-  name: z.string(),
-  type: z.array(z.string()),
-  hp: z.number(),
-  maxHp: z.number(),
-  attack: z.number(),
-  defense: z.number(),
-  speed: z.number(),
-  sprite: z.string(),
-  defeated: z.boolean(),
-});
-
-const PlayerSchema = z.object({
-  id: z.string(),
-  socketId: z.string(),
-  nickname: z.string(),
-  team: z.array(PokemonSchema),
-  activeIndex: z.number(),
-  ready: z.boolean(),
-});
-
-const LobbySchema = z.object({
-  id: z.string(),
-  status: z.enum(['waiting', 'ready', 'battling', 'finished']),
-  players: z.array(PlayerSchema),
-  currentTurnPlayerId: z.string().nullable(),
-  winnerPlayerId: z.string().nullable(),
-  createdAt: z.string(),
-  updatedAt: z.string(),
-});
-
-const TurnRecordSchema = z.object({
-  turnNumber: z.number(),
-  attackerPlayerId: z.string(),
-  defenderPlayerId: z.string(),
-  attackerPokemonId: z.number(),
-  defenderPokemonId: z.number(),
-  damage: z.number(),
-  defenderHpAfter: z.number(),
-  defenderDefeated: z.boolean(),
-  timestamp: z.string(),
-});
+// --- Interfaces ---
 
 export interface LogEntry {
   id: number;
@@ -81,11 +40,15 @@ interface BattleState {
   dismissBanner(): void;
 }
 
+// --- Module-level state ---
+
 const gateway: BattleGateway = new SocketBattleGateway();
 let logCounter = 0;
 const nextId = (): number => ++logCounter;
 let listenersBound = false;
 let connectPromise: Promise<void> | null = null;
+
+// --- Helper functions ---
 
 function pokemonName(lobby: Lobby, playerId: string, pokemonId: number): string {
   const player = lobby.players.find((p) => p.id === playerId);
@@ -97,7 +60,9 @@ function playerNick(lobby: Lobby, playerId: string): string {
   return lobby.players.find((p) => p.id === playerId)?.nickname ?? 'Unknown';
 }
 
-function bindListeners(set: (partial: BattleState | Partial<BattleState> | ((state: BattleState) => BattleState | Partial<BattleState>)) => void, _get: () => BattleState) {
+// --- Socket listeners ---
+
+function bindListeners(set: (partial: BattleState | Partial<BattleState> | ((state: BattleState) => BattleState | Partial<BattleState>)) => void) {
   gateway.onLobbyStatus((data) => {
     const result = LobbySchema.safeParse(data);
     if (!result.success) {
@@ -209,6 +174,8 @@ function bindListeners(set: (partial: BattleState | Partial<BattleState> | ((sta
   gateway.onError(({ message }) => set({ error: message }));
 }
 
+// --- Store ---
+
 export const useBattleStore = create<BattleState>((set, get) => ({
   gateway,
   connected: false,
@@ -227,7 +194,7 @@ export const useBattleStore = create<BattleState>((set, get) => ({
       set({ connected: true });
       if (listenersBound) return;
       listenersBound = true;
-      bindListeners(set, get);
+      bindListeners(set);
     })();
     return connectPromise;
   },
