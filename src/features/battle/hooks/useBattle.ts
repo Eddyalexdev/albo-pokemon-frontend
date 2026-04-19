@@ -38,8 +38,6 @@ export function useBattle() {
     navigate('/');
   }, [resetLobby, navigate]);
 
-  // If the lobby got reset by the OTHER player, my playerId is no longer in
-  // the lobby's players list — redirect to start and clean up local state.
   useEffect(() => {
     if (!lobby || !playerId) return;
     const stillInLobby = lobby.players.some((p) => p.id === playerId);
