@@ -27,7 +27,7 @@ export function ConfigPage() {
               autoFocus
             />
           </div>
-          <Button onClick={handleSave}>Guardar y continuar</Button>
+          <Button variant="primary" onClick={handleSave}>Guardar y continuar</Button>
         </div>
       </div>
     </div>

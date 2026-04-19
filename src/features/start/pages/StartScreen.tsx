@@ -29,7 +29,7 @@ export function StartScreen() {
               autoFocus
             />
           </div>
-          <Button onClick={handleContinue}>Continuar</Button>
+          <Button variant="primary" onClick={handleContinue}>Continuar</Button>
           <p className={styles.hint}>Juega contra otro entrenador en tiempo real</p>
         </div>
       </div>
