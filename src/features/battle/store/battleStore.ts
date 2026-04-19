@@ -57,7 +57,7 @@ function bindListeners(set: (partial: BattleState | Partial<BattleState> | ((sta
     const entry: LogEntry = {
       id: nextId(),
       kind: 'battle_start',
-      message: `Battle started. First turn: ${playerNick(lobby, lobby.currentTurnPlayerId ?? '')}`,
+      message: `¡Batalla iniciada! Primer turno: ${playerNick(lobby, lobby.currentTurnPlayerId ?? '')}`,
     };
     set((s) => ({
       lobby,
@@ -70,7 +70,7 @@ function bindListeners(set: (partial: BattleState | Partial<BattleState> | ((sta
     const entry: LogEntry = {
       id: nextId(),
       kind: 'turn',
-      message: `Turn ${turn.turnNumber} · ${playerNick(lobby, turn.attackerPlayerId)}'s ${pokemonName(lobby, turn.attackerPlayerId, turn.attackerPokemonId)} → ${playerNick(lobby, turn.defenderPlayerId)}'s ${pokemonName(lobby, turn.defenderPlayerId, turn.defenderPokemonId)}: ${turn.damage} dmg (HP ${turn.defenderHpAfter})`,
+      message: `Turno ${turn.turnNumber} · ${pokemonName(lobby, turn.attackerPlayerId, turn.attackerPokemonId)} de ${playerNick(lobby, turn.attackerPlayerId)} → ${pokemonName(lobby, turn.defenderPlayerId, turn.defenderPokemonId)} de ${playerNick(lobby, turn.defenderPlayerId)}: ${turn.damage} dmg (HP ${turn.defenderHpAfter})`,
     };
     set((s) => ({ lobby, log: [...s.log, entry] }));
   });
@@ -79,7 +79,7 @@ function bindListeners(set: (partial: BattleState | Partial<BattleState> | ((sta
     const entry: LogEntry = {
       id: nextId(),
       kind: 'defeated',
-      message: `${playerNick(lobby, playerId)}'s ${pokemonName(lobby, playerId, pokemonId)} was defeated.`,
+      message: `¡${pokemonName(lobby, playerId, pokemonId)} de ${playerNick(lobby, playerId)} fue derrotado!`,
     };
     set((s) => ({
       lobby,
@@ -92,7 +92,7 @@ function bindListeners(set: (partial: BattleState | Partial<BattleState> | ((sta
     const entry: LogEntry = {
       id: nextId(),
       kind: 'entered',
-      message: `${playerNick(lobby, playerId)} sent out ${pokemonName(lobby, playerId, pokemonId)}.`,
+      message: `${playerNick(lobby, playerId)} envía a ${pokemonName(lobby, playerId, pokemonId)}.`,
     };
     set((s) => ({
       lobby,
@@ -105,7 +105,7 @@ function bindListeners(set: (partial: BattleState | Partial<BattleState> | ((sta
     const entry: LogEntry = {
       id: nextId(),
       kind: 'battle_end',
-      message: `${playerNick(lobby, winnerPlayerId)} wins the battle.`,
+      message: `¡${playerNick(lobby, winnerPlayerId)} gana la batalla!`,
     };
     set((s) => ({
       lobby,
