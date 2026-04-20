@@ -6,3 +6,4 @@
 - [Socket](./SOCKET.md) - WebSocket events between client and server
 - [Components](./COMPONENTS.md) - Atomic design hierarchy
 - [Design](./DESIGN.md) - Design system (colors, tokens, CSS conventions)
+- [Testing](./TESTING.md) - Test strategy, coverage, and running tests
