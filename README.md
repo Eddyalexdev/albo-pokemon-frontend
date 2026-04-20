@@ -3,8 +3,17 @@
 [![CI](https://github.com/Eddyalexdev/albo-pokemon-frontend/workflows/CI/badge.svg)](https://github.com/Eddyalexdev/albo-pokemon-frontend/actions)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
-![Pokémon Stadium Lite](./public/screenshot.png)
+![Pokemon Stadium Lite](./public/screenshot.png)
 Battle against another trainer in real-time. Pick your team, attack, and become the champion.
+
+## Documentation
+
+- [Architecture](./docs/ARCHITECTURE.md) - System design, layers, data flow
+- [Flow](./docs/FLOW.md) - User flows and sequence diagrams
+- [Entities](./docs/ENTITIES.md) - Domain types and their relationships
+- [Socket](./docs/SOCKET.md) - WebSocket events between client and server
+- [Components](./docs/COMPONENTS.md) - Atomic design hierarchy
+- [Design](./docs/DESIGN.md) - Design system (colors, tokens, CSS conventions)
 
 ## Tech Stack
 
@@ -34,27 +43,27 @@ src/
 ├── quarks/              # Design tokens (colors, spacing, typography)
 ├── components/
 │   ├── atoms/           # Button, Input, Label
-│   ├── molecules/        # StatusChip, TrainerCard, ActiveBar, PokeballIndicator
-│   └── organisms/        # BattleField, LobbyHeader, BattleLog, GameErrorBoundary
+│   ├── molecules/       # StatusChip, TrainerCard, ActiveBar, PokeballIndicator
+│   └── organisms/       # BattleField, LobbyHeader, BattleLog, GameErrorBoundary
 ├── features/
 │   ├── config/          # Backend URL configuration
-│   ├── start/            # Nickname entry
-│   ├── lobby/            # Lobby and matchmaking
-│   ├── battle/           # Battle arena and turn management
-│   └── shared/           # useMusic, PokemonStatsModal
+│   ├── start/           # Nickname entry
+│   ├── lobby/           # Lobby and matchmaking
+│   ├── battle/          # Battle arena and turn management
+│   └── shared/          # useMusic, PokemonStatsModal
 ├── infrastructure/
-│   ├── sockets/          # SocketBattleGateway (multi-lobby ready)
-│   ├── storage/           # configStorage (localStorage)
-│   └── api/              # catalogApi
+│   ├── sockets/         # SocketBattleGateway (multi-lobby ready)
+│   ├── storage/         # configStorage (localStorage)
+│   └── api/             # catalogApi
 └── domain/
-    ├── types/            # Lobby, Player, Pokemon, TurnRecord
+    ├── types/           # Lobby, Player, Pokemon, TurnRecord
     └── repositories/     # BattleGateway port
 ```
 
 ## Features
 
 - Real-time multiplayer battles via WebSocket
-- Automatic team assignment (3 random Pokémon)
+- Automatic team assignment (3 random Pokemon)
 - Turn-based combat with Speed stat deciding first turn
 - HP tracking and defeat detection
 - Pokemon stats modal on click
@@ -70,12 +79,12 @@ On first launch, enter your backend URL (e.g. `http://192.168.1.100:8080`). The 
 
 - First turn: highest Speed stat wins
 - Damage: `attacker.attack - defender.defense` (minimum 1)
-- Defeated Pokémon are replaced automatically
-- Battle ends when one player has no Pokémon left
+- Defeated Pokemon are replaced automatically
+- Battle ends when one player has no Pokemon left
 
 ## Environment
 
-The frontend expects the backend to be running on the configured URL. No build-time environment variables are required — the URL is configurable at runtime through the UI.
+The frontend expects the backend to be running on the configured URL. No build-time environment variables are required -- the URL is configurable at runtime through the UI.
 
 ## Scripts
 
