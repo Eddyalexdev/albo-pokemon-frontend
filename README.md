@@ -14,6 +14,7 @@ Battle against another trainer in real-time. Pick your team, attack, and become 
 - [Socket](./docs/SOCKET.md) - WebSocket events between client and server
 - [Components](./docs/COMPONENTS.md) - Atomic design hierarchy
 - [Design](./docs/DESIGN.md) - Design system (colors, tokens, CSS conventions)
+- [Testing](./docs/TESTING.md) - Test strategy and coverage
 
 ## Tech Stack
 
@@ -22,6 +23,7 @@ Battle against another trainer in real-time. Pick your team, attack, and become 
 - Zustand (state management)
 - Socket.IO Client (real-time battle)
 - CSS Modules + game.css (styling)
+- Vitest + Testing Library (testing)
 
 ## Setup
 
@@ -43,21 +45,23 @@ src/
 ├── quarks/              # Design tokens (colors, spacing, typography)
 ├── components/
 │   ├── atoms/           # Button, Input, Label
-│   ├── molecules/       # StatusChip, TrainerCard, ActiveBar, PokeballIndicator
+│   ├── molecules/       # StatusChip, TrainerCard, ActiveBar, PokeballIndicator, PokemonStatsModal
 │   └── organisms/       # BattleField, LobbyHeader, BattleLog, GameErrorBoundary
 ├── features/
 │   ├── config/          # Backend URL configuration
 │   ├── start/           # Nickname entry
 │   ├── lobby/           # Lobby and matchmaking
-│   ├── battle/          # Battle arena and turn management
-│   └── shared/          # useMusic, PokemonStatsModal
+│   └── battle/          # Battle arena and turn management
 ├── infrastructure/
 │   ├── sockets/         # SocketBattleGateway (multi-lobby ready)
 │   ├── storage/         # configStorage (localStorage)
 │   └── api/             # catalogApi
-└── domain/
-    ├── types/           # Lobby, Player, Pokemon, TurnRecord
-    └── repositories/     # BattleGateway port
+├── domain/
+│   ├── types/           # Lobby, Player, Pokemon, TurnRecord
+│   ├── constants.ts     # Socket events, game constants
+│   └── repositories/     # BattleGateway port
+└── test/
+    └── setup.ts         # Test setup (jest-dom matchers)
 ```
 
 ## Features
@@ -94,6 +98,9 @@ The frontend expects the backend to be running on the configured URL. No build-t
 | `pnpm build` | Build for production |
 | `pnpm preview` | Preview production build |
 | `pnpm lint` | Run ESLint |
+| `pnpm test` | Run tests in watch mode |
+| `pnpm test -- --run` | Run tests once |
+| `pnpm test:coverage` | Run tests with coverage report |
 
 ## License
 
